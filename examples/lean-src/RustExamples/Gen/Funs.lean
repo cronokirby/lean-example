@@ -2,8 +2,8 @@
 -- [examples]: function definitions
 module
 public import Aeneas
-public import Examples.Gen.Types
-public import Examples.Hax
+public import RustExamples.Gen.Types
+public import RustExamples.Hax
 @[expose] public section
 open Aeneas Aeneas.Std RustM ControlFlow Error
 set_option linter.dupNamespace false
@@ -1347,6 +1347,2203 @@ def merkle.binding
         | some c => merkle.is_collision HashInst c
       else ok true
     else ok true
+
+/-- [examples::merkle_authentication::native::{impl core::clone::Clone for examples::merkle_authentication::native::Bytes}::clone]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 14:9-14:14
+    Visibility: public -/
+def merkle_authentication.native.Bytes.Insts.CoreCloneClone.clone
+  (self : merkle_authentication.native.Bytes) :
+  RustM merkle_authentication.native.Bytes
+  := do
+  match self with
+  | merkle_authentication.native.Bytes.Literal __self_0 =>
+    let v ← alloc.vec.CloneVec.clone core.clone.CloneU8 __self_0
+    ok (merkle_authentication.native.Bytes.Literal v)
+  | merkle_authentication.native.Bytes.Concat __self_0 __self_1 =>
+    let b ←
+      merkle_authentication.native.Bytes.Insts.CoreCloneClone.clone __self_0
+    let b1 ←
+      merkle_authentication.native.Bytes.Insts.CoreCloneClone.clone __self_1
+    ok (merkle_authentication.native.Bytes.Concat b b1)
+  | merkle_authentication.native.Bytes.Random __self_0 __self_1 =>
+    let i ← lift (core.clone.impls.CloneUsize.clone __self_0)
+    let i1 ← lift (core.clone.impls.CloneUsize.clone __self_1)
+    ok (merkle_authentication.native.Bytes.Random i i1)
+  | merkle_authentication.native.Bytes.Hash __self_0 =>
+    let b ←
+      merkle_authentication.native.Bytes.Insts.CoreCloneClone.clone __self_0
+    ok (merkle_authentication.native.Bytes.Hash b)
+  | merkle_authentication.native.Bytes.VerificationKey __self_0 =>
+    let b ←
+      merkle_authentication.native.Bytes.Insts.CoreCloneClone.clone __self_0
+    ok (merkle_authentication.native.Bytes.VerificationKey b)
+  | merkle_authentication.native.Bytes.Signature __self_0 __self_1 __self_2 =>
+    let b ←
+      merkle_authentication.native.Bytes.Insts.CoreCloneClone.clone __self_0
+    let b1 ←
+      merkle_authentication.native.Bytes.Insts.CoreCloneClone.clone __self_1
+    let b2 ←
+      merkle_authentication.native.Bytes.Insts.CoreCloneClone.clone __self_2
+    ok (merkle_authentication.native.Bytes.Signature b b1 b2)
+partial_fixpoint
+
+/-- Trait implementation: [examples::merkle_authentication::native::{impl core::clone::Clone for examples::merkle_authentication::native::Bytes}]
+    Source: 'examples/src/merkle_authentication/native.rs', lines 14:9-14:14 -/
+@[reducible]
+def merkle_authentication.native.Bytes.Insts.CoreCloneClone : core.clone.Clone
+  merkle_authentication.native.Bytes := {
+  clone := merkle_authentication.native.Bytes.Insts.CoreCloneClone.clone
+}
+
+/-- [examples::merkle_authentication::native::{impl core::cmp::PartialEq<examples::merkle_authentication::native::Bytes> for examples::merkle_authentication::native::Bytes}::eq]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 34:4-57:5
+    Visibility: public -/
+def merkle_authentication.native.Bytes.Insts.CoreCmpPartialEqBytes.eq
+  (self : merkle_authentication.native.Bytes)
+  (other : merkle_authentication.native.Bytes) :
+  RustM Bool
+  := do
+  match self with
+  | merkle_authentication.native.Bytes.Literal a =>
+    match other with
+    | merkle_authentication.native.Bytes.Literal b =>
+      alloc.vec.partial_eq.PartialEqVec.eq core.cmp.PartialEqU8 a b
+    | merkle_authentication.native.Bytes.Concat _ _ => ok false
+    | merkle_authentication.native.Bytes.Random _ _ => ok false
+    | merkle_authentication.native.Bytes.Hash _ => ok false
+    | merkle_authentication.native.Bytes.VerificationKey _ => ok false
+    | merkle_authentication.native.Bytes.Signature _ _ _ => ok false
+  | merkle_authentication.native.Bytes.Concat a b =>
+    match other with
+    | merkle_authentication.native.Bytes.Literal _ => ok false
+    | merkle_authentication.native.Bytes.Concat c d =>
+      let b1 ←
+        merkle_authentication.native.Bytes.Insts.CoreCmpPartialEqBytes.eq a c
+      if b1
+      then
+        merkle_authentication.native.Bytes.Insts.CoreCmpPartialEqBytes.eq b d
+      else ok false
+    | merkle_authentication.native.Bytes.Random _ _ => ok false
+    | merkle_authentication.native.Bytes.Hash _ => ok false
+    | merkle_authentication.native.Bytes.VerificationKey _ => ok false
+    | merkle_authentication.native.Bytes.Signature _ _ _ => ok false
+  | merkle_authentication.native.Bytes.Random t l =>
+    match other with
+    | merkle_authentication.native.Bytes.Literal _ => ok false
+    | merkle_authentication.native.Bytes.Concat _ _ => ok false
+    | merkle_authentication.native.Bytes.Random u m =>
+      if t = u
+      then ok (l = m)
+      else ok false
+    | merkle_authentication.native.Bytes.Hash _ => ok false
+    | merkle_authentication.native.Bytes.VerificationKey _ => ok false
+    | merkle_authentication.native.Bytes.Signature _ _ _ => ok false
+  | merkle_authentication.native.Bytes.Hash a =>
+    match other with
+    | merkle_authentication.native.Bytes.Literal _ => ok false
+    | merkle_authentication.native.Bytes.Concat _ _ => ok false
+    | merkle_authentication.native.Bytes.Random _ _ => ok false
+    | merkle_authentication.native.Bytes.Hash b =>
+      merkle_authentication.native.Bytes.Insts.CoreCmpPartialEqBytes.eq a b
+    | merkle_authentication.native.Bytes.VerificationKey _ => ok false
+    | merkle_authentication.native.Bytes.Signature _ _ _ => ok false
+  | merkle_authentication.native.Bytes.VerificationKey a =>
+    match other with
+    | merkle_authentication.native.Bytes.Literal _ => ok false
+    | merkle_authentication.native.Bytes.Concat _ _ => ok false
+    | merkle_authentication.native.Bytes.Random _ _ => ok false
+    | merkle_authentication.native.Bytes.Hash _ => ok false
+    | merkle_authentication.native.Bytes.VerificationKey b =>
+      merkle_authentication.native.Bytes.Insts.CoreCmpPartialEqBytes.eq a b
+    | merkle_authentication.native.Bytes.Signature _ _ _ => ok false
+  | merkle_authentication.native.Bytes.Signature k n m =>
+    match other with
+    | merkle_authentication.native.Bytes.Literal _ => ok false
+    | merkle_authentication.native.Bytes.Concat _ _ => ok false
+    | merkle_authentication.native.Bytes.Random _ _ => ok false
+    | merkle_authentication.native.Bytes.Hash _ => ok false
+    | merkle_authentication.native.Bytes.VerificationKey _ => ok false
+    | merkle_authentication.native.Bytes.Signature k2 n2 m2 =>
+      let b ←
+        merkle_authentication.native.Bytes.Insts.CoreCmpPartialEqBytes.eq k k2
+      if b
+      then
+        let b1 ←
+          merkle_authentication.native.Bytes.Insts.CoreCmpPartialEqBytes.eq n
+            n2
+        if b1
+        then
+          merkle_authentication.native.Bytes.Insts.CoreCmpPartialEqBytes.eq m
+            m2
+        else ok false
+      else ok false
+partial_fixpoint
+
+/-- Trait implementation: [examples::merkle_authentication::native::{impl core::cmp::PartialEq<examples::merkle_authentication::native::Bytes> for examples::merkle_authentication::native::Bytes}]
+    Source: 'examples/src/merkle_authentication/native.rs', lines 33:0-58:1 -/
+@[reducible]
+impl_def merkle_authentication.native.Bytes.Insts.CoreCmpPartialEqBytes :
+  core.cmp.PartialEq merkle_authentication.native.Bytes
+  merkle_authentication.native.Bytes := {
+  eq := merkle_authentication.native.Bytes.Insts.CoreCmpPartialEqBytes.eq
+  ne := core.cmp.PartialEq.ne.trait_default
+    merkle_authentication.native.Bytes.Insts.CoreCmpPartialEqBytes
+}
+
+/-- Trait implementation: [examples::merkle_authentication::native::{impl core::cmp::Eq for examples::merkle_authentication::native::Bytes}]
+    Source: 'examples/src/merkle_authentication/native.rs', lines 60:0-60:20 -/
+@[reducible]
+def merkle_authentication.native.Bytes.Insts.CoreCmpEq : core.cmp.Eq
+  merkle_authentication.native.Bytes := {
+  partialEqInst :=
+    merkle_authentication.native.Bytes.Insts.CoreCmpPartialEqBytes
+}
+
+/-- [examples::merkle_authentication::native::{examples::merkle_authentication::native::Bytes}::pair]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 63:4-65:5 -/
+def merkle_authentication.native.Bytes.pair
+  (left : merkle_authentication.native.Bytes)
+  (right : merkle_authentication.native.Bytes) :
+  RustM merkle_authentication.native.Bytes
+  := do
+  ok (merkle_authentication.native.Bytes.Concat left right)
+
+/-- [examples::merkle_authentication::native::{examples::merkle_authentication::native::Bytes}::parts]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 67:4-72:5 -/
+def merkle_authentication.native.Bytes.parts
+  (self : merkle_authentication.native.Bytes) :
+  RustM (Option (merkle_authentication.native.Bytes ×
+    merkle_authentication.native.Bytes))
+  := do
+  match self with
+  | merkle_authentication.native.Bytes.Literal _ => ok none
+  | merkle_authentication.native.Bytes.Concat left right =>
+    ok (some (left, right))
+  | merkle_authentication.native.Bytes.Random _ _ => ok none
+  | merkle_authentication.native.Bytes.Hash _ => ok none
+  | merkle_authentication.native.Bytes.VerificationKey _ => ok none
+  | merkle_authentication.native.Bytes.Signature _ _ _ => ok none
+
+/-- [examples::merkle_authentication::native::{examples::merkle_authentication::native::Count}::high]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 123:4-128:5 -/
+def merkle_authentication.native.Count.high
+  (self : merkle_authentication.native.Count) :
+  RustM merkle_authentication.native.Count
+  := do
+  match self with
+  | merkle_authentication.native.Count.Zero =>
+    ok merkle_authentication.native.Count.Zero
+  | merkle_authentication.native.Count.More _ high => ok high
+
+/-- [examples::merkle_authentication::native::{examples::merkle_authentication::native::Count}::low]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 116:4-121:5 -/
+def merkle_authentication.native.Count.low
+  (self : merkle_authentication.native.Count) : RustM Std.U32 := do
+  match self with
+  | merkle_authentication.native.Count.Zero => ok 0#u32
+  | merkle_authentication.native.Count.More low _ => ok low
+
+/-- [examples::merkle_authentication::native::{examples::merkle_authentication::native::Count}::group]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 108:4-114:5 -/
+def merkle_authentication.native.Count.group
+  (low : Std.U32) (high : merkle_authentication.native.Count) :
+  RustM merkle_authentication.native.Count
+  := do
+  if low = 0#u32
+  then
+    let b ←
+      match high with
+      | merkle_authentication.native.Count.Zero => ok true
+      | merkle_authentication.native.Count.More _ _ => ok false
+    if b
+    then ok merkle_authentication.native.Count.Zero
+    else ok (merkle_authentication.native.Count.More low high)
+  else ok (merkle_authentication.native.Count.More low high)
+
+/-- [examples::merkle_authentication::native::{examples::merkle_authentication::native::Count}::add]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 139:4-145:5 -/
+def merkle_authentication.native.Count.add
+  (a : merkle_authentication.native.Count)
+  (b : merkle_authentication.native.Count) (carry : Std.U32) :
+  RustM merkle_authentication.native.Count
+  := do
+  let b1 ←
+    match a with
+    | merkle_authentication.native.Count.Zero => ok true
+    | merkle_authentication.native.Count.More _ _ => ok false
+  if b1
+  then
+    let b2 ←
+      match b with
+      | merkle_authentication.native.Count.Zero => ok true
+      | merkle_authentication.native.Count.More _ _ => ok false
+    if b2
+    then
+      if carry = 0#u32
+      then ok merkle_authentication.native.Count.Zero
+      else
+        let i ← merkle_authentication.native.Count.low a
+        let i1 ← merkle_authentication.native.Count.low b
+        let i2 ← i + i1
+        let sum ← i2 + carry
+        let i3 ← lift (sum &&& 2147483647#u32)
+        let c ← merkle_authentication.native.Count.high a
+        let c1 ← merkle_authentication.native.Count.high b
+        let i4 ← sum >>> 31#i32
+        let c2 ← merkle_authentication.native.Count.add c c1 i4
+        merkle_authentication.native.Count.group i3 c2
+    else
+      let i ← merkle_authentication.native.Count.low a
+      let i1 ← merkle_authentication.native.Count.low b
+      let i2 ← i + i1
+      let sum ← i2 + carry
+      let i3 ← lift (sum &&& 2147483647#u32)
+      let c ← merkle_authentication.native.Count.high a
+      let c1 ← merkle_authentication.native.Count.high b
+      let i4 ← sum >>> 31#i32
+      let c2 ← merkle_authentication.native.Count.add c c1 i4
+      merkle_authentication.native.Count.group i3 c2
+  else
+    let i ← merkle_authentication.native.Count.low a
+    let i1 ← merkle_authentication.native.Count.low b
+    let i2 ← i + i1
+    let sum ← i2 + carry
+    let i3 ← lift (sum &&& 2147483647#u32)
+    let c ← merkle_authentication.native.Count.high a
+    let c1 ← merkle_authentication.native.Count.high b
+    let i4 ← sum >>> 31#i32
+    let c2 ← merkle_authentication.native.Count.add c c1 i4
+    merkle_authentication.native.Count.group i3 c2
+partial_fixpoint
+
+/-- [examples::merkle_authentication::native::{examples::merkle_authentication::native::Count}::from_usize]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 130:4-136:5 -/
+def merkle_authentication.native.Count.from_usize
+  (n : Std.Usize) : RustM merkle_authentication.native.Count := do
+  if n = 0#usize
+  then ok merkle_authentication.native.Count.Zero
+  else
+    let i ← lift (n &&& 2147483647#usize)
+    let i1 ← lift (UScalar.cast .U32 i)
+    let i2 ← n >>> 31#i32
+    let c ← merkle_authentication.native.Count.from_usize i2
+    merkle_authentication.native.Count.group i1 c
+partial_fixpoint
+
+/-- [examples::merkle_authentication::native::{examples::merkle_authentication::native::Bytes}::length]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 76:4-84:5 -/
+def merkle_authentication.native.Bytes.length
+  (self : merkle_authentication.native.Bytes) :
+  RustM merkle_authentication.native.Count
+  := do
+  match self with
+  | merkle_authentication.native.Bytes.Literal b =>
+    let i := alloc.vec.Vec.len b
+    merkle_authentication.native.Count.from_usize i
+  | merkle_authentication.native.Bytes.Concat l r =>
+    let c ← merkle_authentication.native.Bytes.length l
+    let c1 ← merkle_authentication.native.Bytes.length r
+    merkle_authentication.native.Count.add c c1 0#u32
+  | merkle_authentication.native.Bytes.Random _ len =>
+    merkle_authentication.native.Count.from_usize len
+  | merkle_authentication.native.Bytes.Hash _ =>
+    merkle_authentication.native.Count.from_usize 32#usize
+  | merkle_authentication.native.Bytes.VerificationKey _ =>
+    merkle_authentication.native.Count.from_usize 32#usize
+  | merkle_authentication.native.Bytes.Signature _ _ _ =>
+    merkle_authentication.native.Count.from_usize 64#usize
+partial_fixpoint
+
+/-- [examples::merkle_authentication::native::{impl core::cmp::PartialEq<examples::merkle_authentication::native::Count> for examples::merkle_authentication::native::Count}::eq]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 97:4-103:5
+    Visibility: public -/
+def merkle_authentication.native.Count.Insts.CoreCmpPartialEqCount.eq
+  (self : merkle_authentication.native.Count)
+  (other : merkle_authentication.native.Count) :
+  RustM Bool
+  := do
+  match self with
+  | merkle_authentication.native.Count.Zero =>
+    match other with
+    | merkle_authentication.native.Count.Zero => ok true
+    | merkle_authentication.native.Count.More _ _ => ok false
+  | merkle_authentication.native.Count.More a b =>
+    match other with
+    | merkle_authentication.native.Count.Zero => ok false
+    | merkle_authentication.native.Count.More c d =>
+      if a = c
+      then
+        merkle_authentication.native.Count.Insts.CoreCmpPartialEqCount.eq b d
+      else ok false
+partial_fixpoint
+
+/-- Trait implementation: [examples::merkle_authentication::native::{impl core::cmp::PartialEq<examples::merkle_authentication::native::Count> for examples::merkle_authentication::native::Count}]
+    Source: 'examples/src/merkle_authentication/native.rs', lines 96:0-104:1 -/
+@[reducible]
+impl_def merkle_authentication.native.Count.Insts.CoreCmpPartialEqCount :
+  core.cmp.PartialEq merkle_authentication.native.Count
+  merkle_authentication.native.Count := {
+  eq := merkle_authentication.native.Count.Insts.CoreCmpPartialEqCount.eq
+  ne := core.cmp.PartialEq.ne.trait_default
+    merkle_authentication.native.Count.Insts.CoreCmpPartialEqCount
+}
+
+/-- [examples::merkle_authentication::native::{examples::merkle_authentication::native::Count}::to_usize]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 148:4-161:5 -/
+def merkle_authentication.native.Count.to_usize
+  (self : merkle_authentication.native.Count) : RustM (Option Std.Usize) := do
+  match self with
+  | merkle_authentication.native.Count.Zero => ok (some 0#usize)
+  | merkle_authentication.native.Count.More low high =>
+    let o ← merkle_authentication.native.Count.to_usize high
+    match o with
+    | none => ok none
+    | some high1 =>
+      let i ← core.num.Usize.MAX >>> 31#i32
+      if high1 > i
+      then ok none
+      else
+        let i1 ← high1 <<< 31#i32
+        let i2 ← lift (UScalar.cast .Usize low)
+        let i3 ← lift (i1 ||| i2)
+        ok (some i3)
+partial_fixpoint
+
+/-- [examples::merkle_authentication::native::word]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 164:0-166:1 -/
+def merkle_authentication.native.word
+  (group : Std.U32) : RustM merkle_authentication.native.Bytes := do
+  let a ← lift (core.num.U32.to_le_bytes group)
+  let s ← lift (Array.to_slice a)
+  let v ← alloc.slice.Slice.to_vec core.clone.CloneU8 s
+  ok (merkle_authentication.native.Bytes.Literal v)
+
+/-- [examples::merkle_authentication::native::nat]: loop 0:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 174:4-180:5 -/
+@[rust_loop]
+def merkle_authentication.native.nat_loop
+  (result : merkle_authentication.native.Bytes)
+  (rest : merkle_authentication.native.Count) :
+  RustM merkle_authentication.native.Bytes
+  := do
+  match rest with
+  | merkle_authentication.native.Count.Zero => ok result
+  | merkle_authentication.native.Count.More low high =>
+    let i ← lift (low ||| 2147483648#u32)
+    let b ← merkle_authentication.native.word i
+    let result1 ← merkle_authentication.native.Bytes.pair b result
+    merkle_authentication.native.nat_loop result1 high
+partial_fixpoint
+
+/-- [examples::merkle_authentication::native::nat]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 171:0-181:1 -/
+def merkle_authentication.native.nat
+  (n : merkle_authentication.native.Count)
+  (suffix : merkle_authentication.native.Bytes) :
+  RustM merkle_authentication.native.Bytes
+  := do
+  let i ← merkle_authentication.native.Count.low n
+  let b ← merkle_authentication.native.word i
+  let result ← merkle_authentication.native.Bytes.pair b suffix
+  let rest ← merkle_authentication.native.Count.high n
+  merkle_authentication.native.nat_loop result rest
+
+/-- [examples::merkle_authentication::native::read_nat]: loop 0:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 185:4-204:5 -/
+@[rust_loop]
+def merkle_authentication.native.read_nat_loop
+  (input : merkle_authentication.native.Bytes)
+  (value : merkle_authentication.native.Count) :
+  RustM (Option (merkle_authentication.native.Count ×
+    merkle_authentication.native.Bytes))
+  := do
+  let o ← merkle_authentication.native.Bytes.parts input
+  match o with
+  | none => ok none
+  | some p =>
+    let (first, rest) := p
+    match first with
+    | merkle_authentication.native.Bytes.Literal word =>
+      let i := alloc.vec.Vec.len word
+      if i != 4#usize
+      then ok none
+      else
+        let i1 ←
+          alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Std.U8)
+            word 0#usize
+        let i2 ←
+          alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Std.U8)
+            word 1#usize
+        let i3 ←
+          alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Std.U8)
+            word 2#usize
+        let i4 ←
+          alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Std.U8)
+            word 3#usize
+        let group ←
+          lift (core.num.U32.from_le_bytes
+            (Array.make 4#usize [ i1, i2, i3, i4 ]))
+        let b ←
+          match value with
+          | merkle_authentication.native.Count.Zero => ok true
+          | merkle_authentication.native.Count.More _ _ => ok false
+        if b
+        then
+          if group = 2147483648#u32
+          then ok none
+          else
+            let i5 ← lift (group &&& 2147483647#u32)
+            let value1 ← merkle_authentication.native.Count.group i5 value
+            if group < 2147483648#u32
+            then ok (some (value1, rest))
+            else merkle_authentication.native.read_nat_loop rest value1
+        else
+          let i5 ← lift (group &&& 2147483647#u32)
+          let value1 ← merkle_authentication.native.Count.group i5 value
+          if group < 2147483648#u32
+          then ok (some (value1, rest))
+          else merkle_authentication.native.read_nat_loop rest value1
+    | merkle_authentication.native.Bytes.Concat _ _ => ok none
+    | merkle_authentication.native.Bytes.Random _ _ => ok none
+    | merkle_authentication.native.Bytes.Hash _ => ok none
+    | merkle_authentication.native.Bytes.VerificationKey _ => ok none
+    | merkle_authentication.native.Bytes.Signature _ _ _ => ok none
+partial_fixpoint
+
+/-- [examples::merkle_authentication::native::read_nat]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 183:0-205:1 -/
+@[reducible]
+def merkle_authentication.native.read_nat
+  (input : merkle_authentication.native.Bytes) :
+  RustM (Option (merkle_authentication.native.Count ×
+    merkle_authentication.native.Bytes))
+  := do
+  merkle_authentication.native.read_nat_loop input
+    merkle_authentication.native.Count.Zero
+
+/-- [examples::merkle_authentication::native::read_usize]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 208:0-216:1 -/
+def merkle_authentication.native.read_usize
+  (input : merkle_authentication.native.Bytes) :
+  RustM (Option (Std.Usize × merkle_authentication.native.Bytes))
+  := do
+  let o ← merkle_authentication.native.read_nat input
+  match o with
+  | none => ok none
+  | some p =>
+    let (n, rest) := p
+    let o1 ← merkle_authentication.native.Count.to_usize n
+    match o1 with
+    | none => ok none
+    | some n1 => ok (some (n1, rest))
+
+/-- [examples::merkle_authentication::native::empty]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 218:0-220:1 -/
+def merkle_authentication.native.empty
+  : RustM merkle_authentication.native.Bytes := do
+  ok (merkle_authentication.native.Bytes.Literal (alloc.vec.Vec.new Std.U8))
+
+/-- [examples::merkle_authentication::native::field]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 222:0-225:1 -/
+def merkle_authentication.native.field
+  (b : merkle_authentication.native.Bytes)
+  (suffix : merkle_authentication.native.Bytes) :
+  RustM merkle_authentication.native.Bytes
+  := do
+  let len ← merkle_authentication.native.Bytes.length b
+  let b1 ← merkle_authentication.native.Bytes.pair b suffix
+  merkle_authentication.native.nat len b1
+
+/-- [examples::merkle_authentication::native::read_field]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 227:0-239:1 -/
+def merkle_authentication.native.read_field
+  (b : merkle_authentication.native.Bytes) :
+  RustM (Option (merkle_authentication.native.Bytes ×
+    merkle_authentication.native.Bytes))
+  := do
+  let o ← merkle_authentication.native.read_nat b
+  match o with
+  | none => ok none
+  | some p =>
+    let (len, rest) := p
+    let o1 ← merkle_authentication.native.Bytes.parts rest
+    match o1 with
+    | none => ok none
+    | some p1 =>
+      let (value, _) := p1
+      let c ← merkle_authentication.native.Bytes.length value
+      let b1 ←
+        merkle_authentication.native.Count.Insts.CoreCmpPartialEqCount.eq c len
+      if b1
+      then ok o1
+      else ok none
+
+/-- [examples::merkle_authentication::native::fields]: loop 0:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 244:4-247:5 -/
+@[rust_loop]
+def merkle_authentication.native.fields_loop
+  (elements : Slice merkle_authentication.native.Bytes)
+  (result : merkle_authentication.native.Bytes) (i : Std.Usize) :
+  RustM merkle_authentication.native.Bytes
+  := do
+  if i > 0#usize
+  then
+    let i1 ← i - 1#usize
+    let b ← Slice.index_usize elements i1
+    let b1 ← merkle_authentication.native.Bytes.Insts.CoreCloneClone.clone b
+    let result1 ← merkle_authentication.native.field b1 result
+    merkle_authentication.native.fields_loop elements result1 i1
+  else ok result
+partial_fixpoint
+
+/-- [examples::merkle_authentication::native::fields]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 241:0-249:1 -/
+def merkle_authentication.native.fields
+  (elements : Slice merkle_authentication.native.Bytes) :
+  RustM merkle_authentication.native.Bytes
+  := do
+  let result ← merkle_authentication.native.empty
+  let i := Slice.len elements
+  merkle_authentication.native.fields_loop elements result i
+
+/-- [examples::merkle_authentication::native::read_fields]: loop 0:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 254:4-265:1 -/
+@[rust_loop]
+def merkle_authentication.native.read_fields_loop
+  (input : merkle_authentication.native.Bytes)
+  (result : alloc.vec.Vec merkle_authentication.native.Bytes) :
+  RustM (Option (alloc.vec.Vec merkle_authentication.native.Bytes))
+  := do
+  let b ← merkle_authentication.native.empty
+  let b1 ←
+    merkle_authentication.native.Bytes.Insts.CoreCmpPartialEqBytes.eq input b
+  if b1
+  then ok (some result)
+  else
+    let o ← merkle_authentication.native.read_field input
+    match o with
+    | none => ok none
+    | some p =>
+      let (value, rest) := p
+      let i := alloc.vec.Vec.len result
+      if i = core.num.Usize.MAX
+      then ok none
+      else
+        let b2 ←
+          merkle_authentication.native.Bytes.Insts.CoreCloneClone.clone value
+        let result1 ← alloc.vec.Vec.push result b2
+        merkle_authentication.native.read_fields_loop rest result1
+partial_fixpoint
+
+/-- [examples::merkle_authentication::native::read_fields]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 252:0-265:1 -/
+@[reducible]
+def merkle_authentication.native.read_fields
+  (input : merkle_authentication.native.Bytes) :
+  RustM (Option (alloc.vec.Vec merkle_authentication.native.Bytes))
+  := do
+  merkle_authentication.native.read_fields_loop input (alloc.vec.Vec.new
+    merkle_authentication.native.Bytes)
+
+/-- [examples::merkle_authentication::native::hash_node]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 267:0-271:1 -/
+def merkle_authentication.native.hash_node
+  (tag : Std.U8) (content : merkle_authentication.native.Bytes) :
+  RustM merkle_authentication.native.Bytes
+  := do
+  let tag_byte ← alloc.vec.Vec.push (alloc.vec.Vec.new Std.U8) tag
+  let b ←
+    merkle_authentication.native.Bytes.pair
+      (merkle_authentication.native.Bytes.Literal tag_byte) content
+  ok (merkle_authentication.native.Bytes.Hash b)
+
+/-- [examples::merkle_authentication::native::receive]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 307:0-312:1 -/
+def merkle_authentication.native.receive
+  {P : Type _} (trace : merkle_authentication.native.Trace P)
+  (handle : Std.Usize) :
+  RustM (Option merkle_authentication.native.Bytes)
+  := do
+  let s := alloc.vec.Vec.deref trace.entries
+  let o ←
+    core.slice.Slice.get (core.slice.index.SliceIndexUsizeSlice
+      (merkle_authentication.native.Entry P)) s handle
+  match o with
+  | none => ok none
+  | some e =>
+    match e with
+    | merkle_authentication.native.Entry.Network msg => ok (some msg)
+    | merkle_authentication.native.Entry.Random _ => ok none
+    | merkle_authentication.native.Entry.PublicKey _ _ => ok none
+    | merkle_authentication.native.Entry.SecretKey _ _ => ok none
+    | merkle_authentication.native.Entry.State _ _ => ok none
+    | merkle_authentication.native.Entry.ServerAuthenticated _ _ => ok none
+    | merkle_authentication.native.Entry.ClientAccept _ _ => ok none
+    | merkle_authentication.native.Entry.KeyCompromised _ _ => ok none
+    | merkle_authentication.native.Entry.StateCompromised _ _ => ok none
+
+/-- [examples::merkle_authentication::native::{impl examples::merkle_authentication::roles::Deductions<examples::merkle_authentication::native::Bytes> for examples::merkle_authentication::native::Trace<P>}::sign]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 338:4-344:5 -/
+def
+  merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesDeductionsBytes.sign
+  {P : Type _} (self : merkle_authentication.native.Trace P)
+  (k : merkle_authentication.native.Bytes)
+  (n : merkle_authentication.native.Bytes)
+  (m : merkle_authentication.native.Bytes) :
+  RustM merkle_authentication.native.Bytes
+  := do
+  ok (merkle_authentication.native.Bytes.Signature k n m)
+
+/-- [examples::merkle_authentication::native::{impl examples::merkle_authentication::roles::Deductions<examples::merkle_authentication::native::Bytes> for examples::merkle_authentication::native::Trace<P>}::vk]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 335:4-337:5 -/
+def
+  merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesDeductionsBytes.vk
+  {P : Type _} (self : merkle_authentication.native.Trace P)
+  (k : merkle_authentication.native.Bytes) :
+  RustM merkle_authentication.native.Bytes
+  := do
+  ok (merkle_authentication.native.Bytes.VerificationKey k)
+
+/-- [examples::merkle_authentication::native::{impl examples::merkle_authentication::roles::Deductions<examples::merkle_authentication::native::Bytes> for examples::merkle_authentication::native::Trace<P>}::hash]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 332:4-334:5 -/
+def
+  merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesDeductionsBytes.hash
+  {P : Type _} (self : merkle_authentication.native.Trace P)
+  (b : merkle_authentication.native.Bytes) :
+  RustM merkle_authentication.native.Bytes
+  := do
+  ok (merkle_authentication.native.Bytes.Hash b)
+
+/-- [examples::merkle_authentication::native::{impl examples::merkle_authentication::roles::Deductions<examples::merkle_authentication::native::Bytes> for examples::merkle_authentication::native::Trace<P>}::split]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 328:4-331:5 -/
+def
+  merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesDeductionsBytes.split
+  {P : Type _} (self : merkle_authentication.native.Trace P)
+  (b : merkle_authentication.native.Bytes) (left : Bool) :
+  RustM (Option merkle_authentication.native.Bytes)
+  := do
+  match b with
+  | merkle_authentication.native.Bytes.Literal _ => ok none
+  | merkle_authentication.native.Bytes.Concat a b1 =>
+    if left
+    then ok (some a)
+    else ok (some b1)
+  | merkle_authentication.native.Bytes.Random _ _ => ok none
+  | merkle_authentication.native.Bytes.Hash _ => ok none
+  | merkle_authentication.native.Bytes.VerificationKey _ => ok none
+  | merkle_authentication.native.Bytes.Signature _ _ _ => ok none
+
+/-- [examples::merkle_authentication::native::{impl examples::merkle_authentication::roles::Deductions<examples::merkle_authentication::native::Bytes> for examples::merkle_authentication::native::Trace<P>}::concat]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 325:4-327:5 -/
+def
+  merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesDeductionsBytes.concat
+  {P : Type _} (self : merkle_authentication.native.Trace P)
+  (l : merkle_authentication.native.Bytes)
+  (r : merkle_authentication.native.Bytes) :
+  RustM merkle_authentication.native.Bytes
+  := do
+  merkle_authentication.native.Bytes.pair l r
+
+/-- [examples::merkle_authentication::native::{impl examples::merkle_authentication::roles::Deductions<examples::merkle_authentication::native::Bytes> for examples::merkle_authentication::native::Trace<P>}::literal]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 322:4-324:5 -/
+def
+  merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesDeductionsBytes.literal
+  {P : Type _} (self : merkle_authentication.native.Trace P) (b : Slice Std.U8)
+  :
+  RustM merkle_authentication.native.Bytes
+  := do
+  let v ← alloc.slice.Slice.to_vec core.clone.CloneU8 b
+  ok (merkle_authentication.native.Bytes.Literal v)
+
+/-- [examples::merkle_authentication::native::{impl examples::merkle_authentication::roles::Deductions<examples::merkle_authentication::native::Bytes> for examples::merkle_authentication::native::Trace<P>}::receive]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 316:4-321:5 -/
+def
+  merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesDeductionsBytes.receive
+  {P : Type _} (self : merkle_authentication.native.Trace P) (h : Std.Usize) :
+  RustM (Option merkle_authentication.native.Bytes)
+  := do
+  let o ← merkle_authentication.native.receive self h
+  match o with
+  | none => ok none
+  | some b =>
+    let b1 ← merkle_authentication.native.Bytes.Insts.CoreCloneClone.clone b
+    ok (some b1)
+
+/-- Trait implementation: [examples::merkle_authentication::native::{impl examples::merkle_authentication::roles::Deductions<examples::merkle_authentication::native::Bytes> for examples::merkle_authentication::native::Trace<P>}]
+    Source: 'examples/src/merkle_authentication/native.rs', lines 314:0-345:1 -/
+@[reducible]
+def
+  merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesDeductionsBytes
+  (P : Type _) : merkle_authentication.roles.Deductions
+  (merkle_authentication.native.Trace P) merkle_authentication.native.Bytes
+  := {
+  receive :=
+    merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesDeductionsBytes.receive
+  literal :=
+    merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesDeductionsBytes.literal
+  concat :=
+    merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesDeductionsBytes.concat
+  split :=
+    merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesDeductionsBytes.split
+  hash :=
+    merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesDeductionsBytes.hash
+  vk :=
+    merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesDeductionsBytes.vk
+  sign :=
+    merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesDeductionsBytes.sign
+}
+
+/-- [examples::merkle_authentication::native::{impl examples::merkle_authentication::roles::Crypto<examples::merkle_authentication::native::Bytes> for examples::merkle_authentication::native::Trace<P>}::verify]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 363:4-374:5
+    Visibility: public -/
+def
+  merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesCryptoBytes.verify
+  {P : Type _} (self : merkle_authentication.native.Trace P)
+  (vk : merkle_authentication.native.Bytes)
+  (message : merkle_authentication.native.Bytes)
+  (signature : merkle_authentication.native.Bytes) :
+  RustM Bool
+  := do
+  match vk with
+  | merkle_authentication.native.Bytes.Literal _ => ok false
+  | merkle_authentication.native.Bytes.Concat _ _ => ok false
+  | merkle_authentication.native.Bytes.Random _ _ => ok false
+  | merkle_authentication.native.Bytes.Hash _ => ok false
+  | merkle_authentication.native.Bytes.VerificationKey vk1 =>
+    match signature with
+    | merkle_authentication.native.Bytes.Literal _ => ok false
+    | merkle_authentication.native.Bytes.Concat _ _ => ok false
+    | merkle_authentication.native.Bytes.Random _ _ => ok false
+    | merkle_authentication.native.Bytes.Hash _ => ok false
+    | merkle_authentication.native.Bytes.VerificationKey _ => ok false
+    | merkle_authentication.native.Bytes.Signature key _ m =>
+      let b ←
+        merkle_authentication.native.Bytes.Insts.CoreCmpPartialEqBytes.eq vk1
+          key
+      if b
+      then
+        merkle_authentication.native.Bytes.Insts.CoreCmpPartialEqBytes.eq m
+          message
+      else ok false
+  | merkle_authentication.native.Bytes.Signature _ _ _ => ok false
+
+/-- [examples::merkle_authentication::native::{impl examples::merkle_authentication::roles::Crypto<examples::merkle_authentication::native::Bytes> for examples::merkle_authentication::native::Trace<P>}::sign]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 356:4-362:5
+    Visibility: public -/
+def
+  merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesCryptoBytes.sign
+  {P : Type _} (self : merkle_authentication.native.Trace P)
+  (key : merkle_authentication.native.Bytes)
+  (nonce : merkle_authentication.native.Bytes)
+  (message : merkle_authentication.native.Bytes) :
+  RustM merkle_authentication.native.Bytes
+  := do
+  let b ← merkle_authentication.native.Bytes.Insts.CoreCloneClone.clone key
+  let b1 ←
+    merkle_authentication.native.Bytes.Insts.CoreCloneClone.clone nonce
+  let b2 ←
+    merkle_authentication.native.Bytes.Insts.CoreCloneClone.clone message
+  ok (merkle_authentication.native.Bytes.Signature b b1 b2)
+
+/-- [examples::merkle_authentication::native::{impl examples::merkle_authentication::roles::Crypto<examples::merkle_authentication::native::Bytes> for examples::merkle_authentication::native::Trace<P>}::hash_node]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 349:4-355:5
+    Visibility: public -/
+def
+  merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesCryptoBytes.hash_node
+  {P : Type _} (self : merkle_authentication.native.Trace P)
+  (node : merkle_authentication.roles.Node merkle_authentication.native.Bytes)
+  :
+  RustM merkle_authentication.native.Bytes
+  := do
+  match node with
+  | merkle_authentication.roles.Node.Empty =>
+    let b ← merkle_authentication.native.empty
+    merkle_authentication.native.hash_node 0#u8 b
+  | merkle_authentication.roles.Node.Leaf x =>
+    merkle_authentication.native.hash_node 1#u8 x
+  | merkle_authentication.roles.Node.Internal l r =>
+    let b ← merkle_authentication.native.field l r
+    merkle_authentication.native.hash_node 2#u8 b
+
+/-- Trait implementation: [examples::merkle_authentication::native::{impl examples::merkle_authentication::roles::Crypto<examples::merkle_authentication::native::Bytes> for examples::merkle_authentication::native::Trace<P>}]
+    Source: 'examples/src/merkle_authentication/native.rs', lines 347:0-375:1 -/
+@[reducible]
+def
+  merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesCryptoBytes
+  (P : Type _) : merkle_authentication.roles.Crypto
+  (merkle_authentication.native.Trace P) merkle_authentication.native.Bytes
+  := {
+  corecloneCloneInst := merkle_authentication.native.Bytes.Insts.CoreCloneClone
+  corecmpPartialEqInst :=
+    merkle_authentication.native.Bytes.Insts.CoreCmpPartialEqBytes
+  hash_node :=
+    merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesCryptoBytes.hash_node
+  sign :=
+    merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesCryptoBytes.sign
+  verify :=
+    merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesCryptoBytes.verify
+}
+
+/-- [examples::merkle_authentication::native::{impl examples::merkle_authentication::roles::Codec<examples::merkle_authentication::native::Bytes> for examples::merkle_authentication::native::Trace<P>}::decode_opening]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 415:4-430:5
+    Visibility: public -/
+def
+  merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesCodecBytes.decode_opening
+  {P : Type _} (self : merkle_authentication.native.Trace P)
+  (wire : merkle_authentication.native.Bytes) :
+  RustM (Option (merkle_authentication.roles.Opening
+    merkle_authentication.native.Bytes))
+  := do
+  let o ← merkle_authentication.native.read_field wire
+  match o with
+  | none => ok none
+  | some p =>
+    let (element, rest) := p
+    let o1 ← merkle_authentication.native.read_usize rest
+    match o1 with
+    | none => ok none
+    | some p1 =>
+      let (index, path) := p1
+      let o2 ← merkle_authentication.native.read_fields path
+      match o2 with
+      | none => ok none
+      | some path1 =>
+        let b ←
+          merkle_authentication.native.Bytes.Insts.CoreCloneClone.clone element
+        ok (some { element := b, index, path := path1 })
+
+/-- [examples::merkle_authentication::native::{impl examples::merkle_authentication::roles::Codec<examples::merkle_authentication::native::Bytes> for examples::merkle_authentication::native::Trace<P>}::encode_opening]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 409:4-414:5
+    Visibility: public -/
+def
+  merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesCodecBytes.encode_opening
+  {P : Type _} (self : merkle_authentication.native.Trace P)
+  (o : merkle_authentication.roles.Opening merkle_authentication.native.Bytes)
+  :
+  RustM merkle_authentication.native.Bytes
+  := do
+  let b ←
+    merkle_authentication.native.Bytes.Insts.CoreCloneClone.clone o.element
+  let c ← merkle_authentication.native.Count.from_usize o.index
+  let s := alloc.vec.Vec.deref o.path
+  let b1 ← merkle_authentication.native.fields s
+  let b2 ← merkle_authentication.native.nat c b1
+  merkle_authentication.native.field b b2
+
+/-- [examples::merkle_authentication::native::{impl examples::merkle_authentication::roles::Codec<examples::merkle_authentication::native::Bytes> for examples::merkle_authentication::native::Trace<P>}::decode_signed_root]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 390:4-408:5
+    Visibility: public -/
+def
+  merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesCodecBytes.decode_signed_root
+  {P : Type _} (self : merkle_authentication.native.Trace P)
+  (wire : merkle_authentication.native.Bytes) :
+  RustM (Option (merkle_authentication.roles.SignedRoot
+    merkle_authentication.native.Bytes))
+  := do
+  let o ← merkle_authentication.native.read_field wire
+  match o with
+  | none => ok none
+  | some p =>
+    let (root, rest) := p
+    let o1 ← merkle_authentication.native.read_usize rest
+    match o1 with
+    | none => ok none
+    | some p1 =>
+      let (length, rest1) := p1
+      let o2 ← merkle_authentication.native.read_field rest1
+      match o2 with
+      | none => ok none
+      | some p2 =>
+        let (signature, «end») := p2
+        let b ← merkle_authentication.native.empty
+        let b1 ←
+          merkle_authentication.native.Bytes.Insts.CoreCmpPartialEqBytes.eq
+            «end» b
+        if b1
+        then
+          let b2 ←
+            merkle_authentication.native.Bytes.Insts.CoreCloneClone.clone root
+          let b3 ←
+            merkle_authentication.native.Bytes.Insts.CoreCloneClone.clone
+              signature
+          ok (some { root := b2, length, signature := b3 })
+        else ok none
+
+/-- [examples::merkle_authentication::native::{impl examples::merkle_authentication::roles::Codec<examples::merkle_authentication::native::Bytes> for examples::merkle_authentication::native::Trace<P>}::encode_signed_root]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 381:4-389:5
+    Visibility: public -/
+def
+  merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesCodecBytes.encode_signed_root
+  {P : Type _} (self : merkle_authentication.native.Trace P)
+  (s : merkle_authentication.roles.SignedRoot
+  merkle_authentication.native.Bytes) :
+  RustM merkle_authentication.native.Bytes
+  := do
+  let b ←
+    merkle_authentication.native.Bytes.Insts.CoreCloneClone.clone s.root
+  let c ← merkle_authentication.native.Count.from_usize s.length
+  let b1 ←
+    merkle_authentication.native.Bytes.Insts.CoreCloneClone.clone s.signature
+  let b2 ← merkle_authentication.native.empty
+  let b3 ← merkle_authentication.native.field b1 b2
+  let b4 ← merkle_authentication.native.nat c b3
+  merkle_authentication.native.field b b4
+
+/-- [examples::merkle_authentication::native::{impl examples::merkle_authentication::roles::Codec<examples::merkle_authentication::native::Bytes> for examples::merkle_authentication::native::Trace<P>}::encode_tbs]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 378:4-380:5
+    Visibility: public -/
+def
+  merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesCodecBytes.encode_tbs
+  {P : Type _} (self : merkle_authentication.native.Trace P)
+  (root : merkle_authentication.native.Bytes) (length : Std.Usize) :
+  RustM merkle_authentication.native.Bytes
+  := do
+  let b ← merkle_authentication.native.Bytes.Insts.CoreCloneClone.clone root
+  let c ← merkle_authentication.native.Count.from_usize length
+  let b1 ← merkle_authentication.native.empty
+  let b2 ← merkle_authentication.native.nat c b1
+  merkle_authentication.native.field b b2
+
+/-- Trait implementation: [examples::merkle_authentication::native::{impl examples::merkle_authentication::roles::Codec<examples::merkle_authentication::native::Bytes> for examples::merkle_authentication::native::Trace<P>}]
+    Source: 'examples/src/merkle_authentication/native.rs', lines 377:0-431:1 -/
+@[reducible]
+def
+  merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesCodecBytes
+  (P : Type _) : merkle_authentication.roles.Codec
+  (merkle_authentication.native.Trace P) merkle_authentication.native.Bytes
+  := {
+  CryptoInst :=
+    merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesCryptoBytes
+    P
+  encode_tbs :=
+    merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesCodecBytes.encode_tbs
+  encode_signed_root :=
+    merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesCodecBytes.encode_signed_root
+  decode_signed_root :=
+    merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesCodecBytes.decode_signed_root
+  encode_opening :=
+    merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesCodecBytes.encode_opening
+  decode_opening :=
+    merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesCodecBytes.decode_opening
+}
+
+/-- [examples::merkle_authentication::native::{impl examples::merkle_authentication::roles::Env<P, examples::merkle_authentication::native::Bytes> for examples::merkle_authentication::native::Trace<P>}::log_accept]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 471:4-474:5
+    Visibility: public -/
+def
+  merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesEnvPBytes.log_accept
+  {P : Type _} (NameInst : merkle_authentication.native.Name P)
+  (self : merkle_authentication.native.Trace P) (server : P)
+  (element : merkle_authentication.native.Bytes) :
+  RustM (merkle_authentication.native.Trace P)
+  := do
+  let t ← NameInst.corecloneCloneInst.clone server
+  let b ←
+    merkle_authentication.native.Bytes.Insts.CoreCloneClone.clone element
+  let v ←
+    alloc.vec.Vec.push self.entries
+      (merkle_authentication.native.Entry.ClientAccept t b)
+  ok { entries := v }
+
+/-- [examples::merkle_authentication::native::{impl examples::merkle_authentication::roles::Env<P, examples::merkle_authentication::native::Bytes> for examples::merkle_authentication::native::Trace<P>}::log_authenticated]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 467:4-470:5
+    Visibility: public -/
+def
+  merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesEnvPBytes.log_authenticated
+  {P : Type _} (NameInst : merkle_authentication.native.Name P)
+  (self : merkle_authentication.native.Trace P) (server : P)
+  (element : merkle_authentication.native.Bytes) :
+  RustM (merkle_authentication.native.Trace P)
+  := do
+  let t ← NameInst.corecloneCloneInst.clone server
+  let b ←
+    merkle_authentication.native.Bytes.Insts.CoreCloneClone.clone element
+  let v ←
+    alloc.vec.Vec.push self.entries
+      (merkle_authentication.native.Entry.ServerAuthenticated t b)
+  ok { entries := v }
+
+/-- [examples::merkle_authentication::native::{impl examples::merkle_authentication::roles::Env<P, examples::merkle_authentication::native::Bytes> for examples::merkle_authentication::native::Trace<P>}::store]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 464:4-466:5
+    Visibility: public -/
+def
+  merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesEnvPBytes.store
+  {P : Type _} (NameInst : merkle_authentication.native.Name P)
+  (self : merkle_authentication.native.Trace P) (server : P)
+  (elements : alloc.vec.Vec merkle_authentication.native.Bytes) :
+  RustM (merkle_authentication.native.Trace P)
+  := do
+  let t ← NameInst.corecloneCloneInst.clone server
+  let v ←
+    alloc.vec.Vec.push self.entries (merkle_authentication.native.Entry.State t
+      elements)
+  ok { entries := v }
+
+/-- [examples::merkle_authentication::native::{impl examples::merkle_authentication::roles::Env<P, examples::merkle_authentication::native::Bytes> for examples::merkle_authentication::native::Trace<P>}::send]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 461:4-463:5
+    Visibility: public -/
+def
+  merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesEnvPBytes.send
+  {P : Type _} (NameInst : merkle_authentication.native.Name P)
+  (self : merkle_authentication.native.Trace P)
+  (message : merkle_authentication.native.Bytes) :
+  RustM (merkle_authentication.native.Trace P)
+  := do
+  let v ←
+    alloc.vec.Vec.push self.entries (merkle_authentication.native.Entry.Network
+      message)
+  ok { entries := v }
+
+/-- [examples::merkle_authentication::native::fresh]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 477:0-484:1 -/
+def merkle_authentication.native.fresh
+  {P : Type _} (trace : merkle_authentication.native.Trace P) (len : Std.Usize)
+  :
+  RustM (merkle_authentication.native.Bytes ×
+    (merkle_authentication.native.Trace P))
+  := do
+  let i := alloc.vec.Vec.len trace.entries
+  let v ←
+    alloc.vec.Vec.push trace.entries (merkle_authentication.native.Entry.Random
+      len)
+  ok (merkle_authentication.native.Bytes.Random i len, { entries := v })
+
+/-- [examples::merkle_authentication::native::{impl examples::merkle_authentication::roles::Env<P, examples::merkle_authentication::native::Bytes> for examples::merkle_authentication::native::Trace<P>}::random]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 458:4-460:5
+    Visibility: public -/
+def
+  merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesEnvPBytes.random
+  {P : Type _} (NameInst : merkle_authentication.native.Name P)
+  (self : merkle_authentication.native.Trace P) (len : Std.Usize) :
+  RustM (merkle_authentication.native.Bytes ×
+    (merkle_authentication.native.Trace P))
+  := do
+  merkle_authentication.native.fresh self len
+
+/-- [examples::merkle_authentication::native::{impl examples::merkle_authentication::roles::Env<P, examples::merkle_authentication::native::Bytes> for examples::merkle_authentication::native::Trace<P>}::load]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 452:4-457:5
+    Visibility: public -/
+def
+  merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesEnvPBytes.load
+  {P : Type _} (NameInst : merkle_authentication.native.Name P)
+  (self : merkle_authentication.native.Trace P) (server : P)
+  (handle : Std.Usize) :
+  RustM (Option (alloc.vec.Vec merkle_authentication.native.Bytes))
+  := do
+  let s := alloc.vec.Vec.deref self.entries
+  let o ←
+    core.slice.Slice.get (core.slice.index.SliceIndexUsizeSlice
+      (merkle_authentication.native.Entry P)) s handle
+  match o with
+  | none => ok none
+  | some e =>
+    match e with
+    | merkle_authentication.native.Entry.Network _ => ok none
+    | merkle_authentication.native.Entry.Random _ => ok none
+    | merkle_authentication.native.Entry.PublicKey _ _ => ok none
+    | merkle_authentication.native.Entry.SecretKey _ _ => ok none
+    | merkle_authentication.native.Entry.State owner elements =>
+      let b ← NameInst.corecmpPartialEqInst.eq owner server
+      if b
+      then
+        let v ←
+          alloc.vec.CloneVec.clone
+            merkle_authentication.native.Bytes.Insts.CoreCloneClone elements
+        ok (some v)
+      else ok none
+    | merkle_authentication.native.Entry.ServerAuthenticated _ _ => ok none
+    | merkle_authentication.native.Entry.ClientAccept _ _ => ok none
+    | merkle_authentication.native.Entry.KeyCompromised _ _ => ok none
+    | merkle_authentication.native.Entry.StateCompromised _ _ => ok none
+
+/-- [examples::merkle_authentication::native::{impl examples::merkle_authentication::roles::Env<P, examples::merkle_authentication::native::Bytes> for examples::merkle_authentication::native::Trace<P>}::private_key]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 446:4-451:5
+    Visibility: public -/
+def
+  merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesEnvPBytes.private_key
+  {P : Type _} (NameInst : merkle_authentication.native.Name P)
+  (self : merkle_authentication.native.Trace P) (server : P)
+  (handle : Std.Usize) :
+  RustM (Option merkle_authentication.native.Bytes)
+  := do
+  let s := alloc.vec.Vec.deref self.entries
+  let o ←
+    core.slice.Slice.get (core.slice.index.SliceIndexUsizeSlice
+      (merkle_authentication.native.Entry P)) s handle
+  match o with
+  | none => ok none
+  | some e =>
+    match e with
+    | merkle_authentication.native.Entry.Network _ => ok none
+    | merkle_authentication.native.Entry.Random _ => ok none
+    | merkle_authentication.native.Entry.PublicKey _ _ => ok none
+    | merkle_authentication.native.Entry.SecretKey owner sk =>
+      let b ← NameInst.corecmpPartialEqInst.eq owner server
+      if b
+      then
+        let b1 ←
+          merkle_authentication.native.Bytes.Insts.CoreCloneClone.clone sk
+        ok (some b1)
+      else ok none
+    | merkle_authentication.native.Entry.State _ _ => ok none
+    | merkle_authentication.native.Entry.ServerAuthenticated _ _ => ok none
+    | merkle_authentication.native.Entry.ClientAccept _ _ => ok none
+    | merkle_authentication.native.Entry.KeyCompromised _ _ => ok none
+    | merkle_authentication.native.Entry.StateCompromised _ _ => ok none
+
+/-- [examples::merkle_authentication::native::{impl examples::merkle_authentication::roles::Env<P, examples::merkle_authentication::native::Bytes> for examples::merkle_authentication::native::Trace<P>}::public_key]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 440:4-445:5
+    Visibility: public -/
+def
+  merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesEnvPBytes.public_key
+  {P : Type _} (NameInst : merkle_authentication.native.Name P)
+  (self : merkle_authentication.native.Trace P) (server : P)
+  (handle : Std.Usize) :
+  RustM (Option merkle_authentication.native.Bytes)
+  := do
+  let s := alloc.vec.Vec.deref self.entries
+  let o ←
+    core.slice.Slice.get (core.slice.index.SliceIndexUsizeSlice
+      (merkle_authentication.native.Entry P)) s handle
+  match o with
+  | none => ok none
+  | some e =>
+    match e with
+    | merkle_authentication.native.Entry.Network _ => ok none
+    | merkle_authentication.native.Entry.Random _ => ok none
+    | merkle_authentication.native.Entry.PublicKey owner vk =>
+      let b ← NameInst.corecmpPartialEqInst.eq owner server
+      if b
+      then
+        let b1 ←
+          merkle_authentication.native.Bytes.Insts.CoreCloneClone.clone vk
+        ok (some b1)
+      else ok none
+    | merkle_authentication.native.Entry.SecretKey _ _ => ok none
+    | merkle_authentication.native.Entry.State _ _ => ok none
+    | merkle_authentication.native.Entry.ServerAuthenticated _ _ => ok none
+    | merkle_authentication.native.Entry.ClientAccept _ _ => ok none
+    | merkle_authentication.native.Entry.KeyCompromised _ _ => ok none
+    | merkle_authentication.native.Entry.StateCompromised _ _ => ok none
+
+/-- [examples::merkle_authentication::native::{impl examples::merkle_authentication::roles::Env<P, examples::merkle_authentication::native::Bytes> for examples::merkle_authentication::native::Trace<P>}::receive]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 434:4-439:5
+    Visibility: public -/
+def
+  merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesEnvPBytes.receive
+  {P : Type _} (NameInst : merkle_authentication.native.Name P)
+  (self : merkle_authentication.native.Trace P) (handle : Std.Usize) :
+  RustM (Option merkle_authentication.native.Bytes)
+  := do
+  let o ← merkle_authentication.native.receive self handle
+  match o with
+  | none => ok none
+  | some b =>
+    let b1 ← merkle_authentication.native.Bytes.Insts.CoreCloneClone.clone b
+    ok (some b1)
+
+/-- Trait implementation: [examples::merkle_authentication::native::{impl examples::merkle_authentication::roles::Env<P, examples::merkle_authentication::native::Bytes> for examples::merkle_authentication::native::Trace<P>}]
+    Source: 'examples/src/merkle_authentication/native.rs', lines 433:0-475:1 -/
+@[reducible]
+def
+  merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesEnvPBytes
+  {P : Type _} (NameInst : merkle_authentication.native.Name P) :
+  merkle_authentication.roles.Env (merkle_authentication.native.Trace P) P
+  merkle_authentication.native.Bytes := {
+  CodecInst :=
+    merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesCodecBytes
+    P
+  receive :=
+    merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesEnvPBytes.receive
+    NameInst
+  public_key :=
+    merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesEnvPBytes.public_key
+    NameInst
+  private_key :=
+    merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesEnvPBytes.private_key
+    NameInst
+  load :=
+    merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesEnvPBytes.load
+    NameInst
+  random :=
+    merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesEnvPBytes.random
+    NameInst
+  send :=
+    merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesEnvPBytes.send
+    NameInst
+  store :=
+    merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesEnvPBytes.store
+    NameInst
+  log_authenticated :=
+    merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesEnvPBytes.log_authenticated
+    NameInst
+  log_accept :=
+    merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesEnvPBytes.log_accept
+    NameInst
+}
+
+/-- [examples::merkle_authentication::native::{impl examples::merkle_authentication::History<P, examples::merkle_authentication::native::Bytes> for examples::merkle_authentication::native::Trace<P>}::event]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 529:4-544:5 -/
+def
+  merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationHistoryPBytes.event
+  {P : Type _} (NameInst : merkle_authentication.native.Name P)
+  (self : merkle_authentication.native.Trace P) (time : Std.Usize) :
+  RustM (merkle_authentication.Event P merkle_authentication.native.Bytes)
+  := do
+  let s := alloc.vec.Vec.deref self.entries
+  let o ←
+    core.slice.Slice.get (core.slice.index.SliceIndexUsizeSlice
+      (merkle_authentication.native.Entry P)) s time
+  match o with
+  | none => ok merkle_authentication.Event.Other
+  | some e =>
+    match e with
+    | merkle_authentication.native.Entry.Network _ =>
+      ok merkle_authentication.Event.Other
+    | merkle_authentication.native.Entry.Random _ =>
+      ok merkle_authentication.Event.Other
+    | merkle_authentication.native.Entry.PublicKey _ _ =>
+      ok merkle_authentication.Event.Other
+    | merkle_authentication.native.Entry.SecretKey _ _ =>
+      ok merkle_authentication.Event.Other
+    | merkle_authentication.native.Entry.State _ _ =>
+      ok merkle_authentication.Event.Other
+    | merkle_authentication.native.Entry.ServerAuthenticated server element =>
+      let t ← NameInst.corecloneCloneInst.clone server
+      let b ←
+        merkle_authentication.native.Bytes.Insts.CoreCloneClone.clone element
+      ok (merkle_authentication.Event.ServerAuthenticated t b)
+    | merkle_authentication.native.Entry.ClientAccept server element =>
+      let t ← NameInst.corecloneCloneInst.clone server
+      let b ←
+        merkle_authentication.native.Bytes.Insts.CoreCloneClone.clone element
+      ok (merkle_authentication.Event.ClientAccept t b)
+    | merkle_authentication.native.Entry.KeyCompromised server _ =>
+      let t ← NameInst.corecloneCloneInst.clone server
+      ok (merkle_authentication.Event.KeyCompromised t)
+    | merkle_authentication.native.Entry.StateCompromised _ _ =>
+      ok merkle_authentication.Event.Other
+
+/-- Trait implementation: [examples::merkle_authentication::native::{impl examples::merkle_authentication::History<P, examples::merkle_authentication::native::Bytes> for examples::merkle_authentication::native::Trace<P>}]
+    Source: 'examples/src/merkle_authentication/native.rs', lines 528:0-545:1 -/
+@[reducible]
+def
+  merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationHistoryPBytes
+  {P : Type _} (NameInst : merkle_authentication.native.Name P) :
+  merkle_authentication.History (merkle_authentication.native.Trace P) P
+  merkle_authentication.native.Bytes := {
+  rolesEnvInst :=
+    merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesEnvPBytes
+    NameInst
+  event :=
+    merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationHistoryPBytes.event
+    NameInst
+}
+
+/-- [examples::merkle_authentication::native::{impl examples::merkle_authentication::Execution<P, examples::merkle_authentication::native::Bytes> for examples::merkle_authentication::native::Trace<P>}::compromise_state]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 517:4-525:5 -/
+def
+  merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationExecutionPBytes.compromise_state
+  {P : Type _} (NameInst : merkle_authentication.native.Name P)
+  (self : merkle_authentication.native.Trace P) (handle : Std.Usize) :
+  RustM (merkle_authentication.native.Trace P)
+  := do
+  let s := alloc.vec.Vec.deref self.entries
+  let o ←
+    core.slice.Slice.get (core.slice.index.SliceIndexUsizeSlice
+      (merkle_authentication.native.Entry P)) s handle
+  match o with
+  | none => ok self
+  | some e =>
+    match e with
+    | merkle_authentication.native.Entry.Network _ => ok self
+    | merkle_authentication.native.Entry.Random _ => ok self
+    | merkle_authentication.native.Entry.PublicKey _ _ => ok self
+    | merkle_authentication.native.Entry.SecretKey _ _ => ok self
+    | merkle_authentication.native.Entry.State server elements =>
+      let server1 ← NameInst.corecloneCloneInst.clone server
+      let elements1 ←
+        alloc.vec.CloneVec.clone
+          merkle_authentication.native.Bytes.Insts.CoreCloneClone elements
+      let v ← NameInst.bytes server1
+      let s1 := alloc.vec.Vec.deref elements1
+      let b ← merkle_authentication.native.fields s1
+      let leak ←
+        merkle_authentication.native.field
+          (merkle_authentication.native.Bytes.Literal v) b
+      let v1 ←
+        alloc.vec.Vec.push self.entries
+          (merkle_authentication.native.Entry.StateCompromised server1
+          elements1)
+      let v2 ←
+        alloc.vec.Vec.push v1 (merkle_authentication.native.Entry.Network leak)
+      ok { entries := v2 }
+    | merkle_authentication.native.Entry.ServerAuthenticated _ _ => ok self
+    | merkle_authentication.native.Entry.ClientAccept _ _ => ok self
+    | merkle_authentication.native.Entry.KeyCompromised _ _ => ok self
+    | merkle_authentication.native.Entry.StateCompromised _ _ => ok self
+
+/-- [examples::merkle_authentication::native::{impl examples::merkle_authentication::Execution<P, examples::merkle_authentication::native::Bytes> for examples::merkle_authentication::native::Trace<P>}::compromise_key]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 508:4-516:5 -/
+def
+  merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationExecutionPBytes.compromise_key
+  {P : Type _} (NameInst : merkle_authentication.native.Name P)
+  (self : merkle_authentication.native.Trace P) (handle : Std.Usize) :
+  RustM (merkle_authentication.native.Trace P)
+  := do
+  let s := alloc.vec.Vec.deref self.entries
+  let o ←
+    core.slice.Slice.get (core.slice.index.SliceIndexUsizeSlice
+      (merkle_authentication.native.Entry P)) s handle
+  match o with
+  | none => ok self
+  | some e =>
+    match e with
+    | merkle_authentication.native.Entry.Network _ => ok self
+    | merkle_authentication.native.Entry.Random _ => ok self
+    | merkle_authentication.native.Entry.PublicKey _ _ => ok self
+    | merkle_authentication.native.Entry.SecretKey server sk =>
+      let server1 ← NameInst.corecloneCloneInst.clone server
+      let sk1 ←
+        merkle_authentication.native.Bytes.Insts.CoreCloneClone.clone sk
+      let v ← NameInst.bytes server1
+      let b ←
+        merkle_authentication.native.Bytes.Insts.CoreCloneClone.clone sk1
+      let leak ←
+        merkle_authentication.native.field
+          (merkle_authentication.native.Bytes.Literal v) b
+      let v1 ←
+        alloc.vec.Vec.push self.entries
+          (merkle_authentication.native.Entry.KeyCompromised server1 sk1)
+      let v2 ←
+        alloc.vec.Vec.push v1 (merkle_authentication.native.Entry.Network leak)
+      ok { entries := v2 }
+    | merkle_authentication.native.Entry.State _ _ => ok self
+    | merkle_authentication.native.Entry.ServerAuthenticated _ _ => ok self
+    | merkle_authentication.native.Entry.ClientAccept _ _ => ok self
+    | merkle_authentication.native.Entry.KeyCompromised _ _ => ok self
+    | merkle_authentication.native.Entry.StateCompromised _ _ => ok self
+
+/-- [examples::merkle_authentication::native::{impl examples::merkle_authentication::Execution<P, examples::merkle_authentication::native::Bytes> for examples::merkle_authentication::native::Trace<P>}::generate_key]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 501:4-507:5 -/
+def
+  merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationExecutionPBytes.generate_key
+  {P : Type _} (NameInst : merkle_authentication.native.Name P)
+  (self : merkle_authentication.native.Trace P) (server : P) :
+  RustM (merkle_authentication.native.Trace P)
+  := do
+  let (sk, self1) ← merkle_authentication.native.fresh self 32#usize
+  let b ← merkle_authentication.native.Bytes.Insts.CoreCloneClone.clone sk
+  let b1 ←
+    merkle_authentication.native.Bytes.Insts.CoreCloneClone.clone
+      (merkle_authentication.native.Bytes.VerificationKey b)
+  let v ←
+    alloc.vec.Vec.push self1.entries
+      (merkle_authentication.native.Entry.Network b1)
+  let t ← NameInst.corecloneCloneInst.clone server
+  let v1 ←
+    alloc.vec.Vec.push v (merkle_authentication.native.Entry.PublicKey t
+      (merkle_authentication.native.Bytes.VerificationKey b))
+  let v2 ←
+    alloc.vec.Vec.push v1 (merkle_authentication.native.Entry.SecretKey t sk)
+  ok { entries := v2 }
+
+/-- [examples::merkle_authentication::native::{impl examples::merkle_authentication::Execution<P, examples::merkle_authentication::native::Bytes> for examples::merkle_authentication::native::Trace<P>}::publish_random]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 497:4-500:5 -/
+def
+  merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationExecutionPBytes.publish_random
+  {P : Type _} (NameInst : merkle_authentication.native.Name P)
+  (self : merkle_authentication.native.Trace P) (len : Std.Usize) :
+  RustM (merkle_authentication.native.Trace P)
+  := do
+  let (b, self1) ← merkle_authentication.native.fresh self len
+  let v ←
+    alloc.vec.Vec.push self1.entries
+      (merkle_authentication.native.Entry.Network b)
+  ok { entries := v }
+
+/-- [examples::merkle_authentication::roles::derive]:
+    Source: 'examples/src/merkle_authentication/roles.rs', lines 306:0-350:1 -/
+def merkle_authentication.roles.derive
+  {D : Type _} {Clause0_Bytes : Type _} (DeductionsInst :
+  merkle_authentication.roles.Deductions D Clause0_Bytes) (world : D)
+  (r : merkle_authentication.roles.Recipe) :
+  RustM (Option Clause0_Bytes)
+  := do
+  match r with
+  | merkle_authentication.roles.Recipe.Receive h =>
+    DeductionsInst.receive world h
+  | merkle_authentication.roles.Recipe.Literal b =>
+    let s := alloc.vec.Vec.deref b
+    let t ← DeductionsInst.literal world s
+    ok (some t)
+  | merkle_authentication.roles.Recipe.Concat a b =>
+    let o ← merkle_authentication.roles.derive DeductionsInst world a
+    match o with
+    | none => ok none
+    | some a1 =>
+      let o1 ← merkle_authentication.roles.derive DeductionsInst world b
+      match o1 with
+      | none => ok none
+      | some b1 => let t ← DeductionsInst.concat world a1 b1
+                   ok (some t)
+  | merkle_authentication.roles.Recipe.Left x =>
+    let o ← merkle_authentication.roles.derive DeductionsInst world x
+    match o with
+    | none => ok none
+    | some x1 => DeductionsInst.split world x1 true
+  | merkle_authentication.roles.Recipe.Right x =>
+    let o ← merkle_authentication.roles.derive DeductionsInst world x
+    match o with
+    | none => ok none
+    | some x1 => DeductionsInst.split world x1 false
+  | merkle_authentication.roles.Recipe.Hash x =>
+    let o ← merkle_authentication.roles.derive DeductionsInst world x
+    match o with
+    | none => ok none
+    | some x1 => let t ← DeductionsInst.hash world x1
+                 ok (some t)
+  | merkle_authentication.roles.Recipe.VerificationKey x =>
+    let o ← merkle_authentication.roles.derive DeductionsInst world x
+    match o with
+    | none => ok none
+    | some x1 => let t ← DeductionsInst.vk world x1
+                 ok (some t)
+  | merkle_authentication.roles.Recipe.Sign k n m =>
+    let o ← merkle_authentication.roles.derive DeductionsInst world k
+    match o with
+    | none => ok none
+    | some k1 =>
+      let o1 ← merkle_authentication.roles.derive DeductionsInst world n
+      match o1 with
+      | none => ok none
+      | some n1 =>
+        let o2 ← merkle_authentication.roles.derive DeductionsInst world m
+        match o2 with
+        | none => ok none
+        | some m1 => let t ← DeductionsInst.sign world k1 n1 m1
+                     ok (some t)
+partial_fixpoint
+
+/-- [examples::merkle_authentication::native::{impl examples::merkle_authentication::Execution<P, examples::merkle_authentication::native::Bytes> for examples::merkle_authentication::native::Trace<P>}::send_recipe]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 492:4-496:5 -/
+def
+  merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationExecutionPBytes.send_recipe
+  {P : Type _} (NameInst : merkle_authentication.native.Name P)
+  (self : merkle_authentication.native.Trace P)
+  (recipe : merkle_authentication.roles.Recipe) :
+  RustM (merkle_authentication.native.Trace P)
+  := do
+  let o ←
+    merkle_authentication.roles.derive
+      (merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationRolesDeductionsBytes
+      P) self recipe
+  match o with
+  | none => ok self
+  | some b =>
+    let v ←
+      alloc.vec.Vec.push self.entries
+        (merkle_authentication.native.Entry.Network b)
+    ok { entries := v }
+
+/-- [examples::merkle_authentication::native::{impl examples::merkle_authentication::Execution<P, examples::merkle_authentication::native::Bytes> for examples::merkle_authentication::native::Trace<P>}::empty]:
+    Source: 'examples/src/merkle_authentication/native.rs', lines 487:4-491:5 -/
+def
+  merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationExecutionPBytes.empty
+  {P : Type _} (NameInst : merkle_authentication.native.Name P) :
+  RustM (merkle_authentication.native.Trace P)
+  := do
+  ok { entries := (alloc.vec.Vec.new (merkle_authentication.native.Entry P)) }
+
+/-- Trait implementation: [examples::merkle_authentication::native::{impl examples::merkle_authentication::Execution<P, examples::merkle_authentication::native::Bytes> for examples::merkle_authentication::native::Trace<P>}]
+    Source: 'examples/src/merkle_authentication/native.rs', lines 486:0-526:1 -/
+@[reducible]
+def
+  merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationExecutionPBytes
+  {P : Type _} (NameInst : merkle_authentication.native.Name P) :
+  merkle_authentication.Execution (merkle_authentication.native.Trace P) P
+  merkle_authentication.native.Bytes := {
+  HistoryInst :=
+    merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationHistoryPBytes
+    NameInst
+  empty :=
+    merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationExecutionPBytes.empty
+    NameInst
+  send_recipe :=
+    merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationExecutionPBytes.send_recipe
+    NameInst
+  publish_random :=
+    merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationExecutionPBytes.publish_random
+    NameInst
+  generate_key :=
+    merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationExecutionPBytes.generate_key
+    NameInst
+  compromise_key :=
+    merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationExecutionPBytes.compromise_key
+    NameInst
+  compromise_state :=
+    merkle_authentication.native.Trace.Insts.ExamplesMerkle_authenticationExecutionPBytes.compromise_state
+    NameInst
+}
+
+/-- [examples::merkle_authentication::roles::split_width]: loop 0:
+    Source: 'examples/src/merkle_authentication/roles.rs', lines 84:4-86:5 -/
+@[rust_loop]
+def merkle_authentication.roles.split_width_loop
+  (n : Std.Usize) (k : Std.Usize) : RustM Std.Usize := do
+  if k < n
+  then
+    let i ← n - k
+    if k < i
+    then
+      let k1 ← k * 2#usize
+      merkle_authentication.roles.split_width_loop n k1
+    else ok k
+  else ok k
+partial_fixpoint
+
+/-- [examples::merkle_authentication::roles::split_width]:
+    Source: 'examples/src/merkle_authentication/roles.rs', lines 82:0-88:1 -/
+@[reducible]
+def merkle_authentication.roles.split_width
+  (n : Std.Usize) : RustM Std.Usize := do
+  merkle_authentication.roles.split_width_loop n 1#usize
+
+/-- [examples::merkle_authentication::roles::root]:
+    Source: 'examples/src/merkle_authentication/roles.rs', lines 92:0-104:1
+    Visibility: public -/
+def merkle_authentication.roles.root
+  {C : Type _} {Clause0_Bytes : Type _} (CryptoInst :
+  merkle_authentication.roles.Crypto C Clause0_Bytes) (crypto : C)
+  (elements : Slice Clause0_Bytes) :
+  RustM Clause0_Bytes
+  := do
+  let i := Slice.len elements
+  let node ←
+    if i = 0#usize
+    then ok merkle_authentication.roles.Node.Empty
+    else
+      let i1 := Slice.len elements
+      if i1 = 1#usize
+      then
+        do
+        let t ← Slice.index_usize elements 0#usize
+        let t1 ← CryptoInst.corecloneCloneInst.clone t
+        ok (merkle_authentication.roles.Node.Leaf t1)
+      else
+        do
+        let i2 := Slice.len elements
+        let k ← merkle_authentication.roles.split_width i2
+        let s ←
+          core.slice.index.Slice.index
+            (core.slice.index.SliceIndexRangeToUsizeSlice Clause0_Bytes)
+            elements { «end» := k }
+        let left ← merkle_authentication.roles.root CryptoInst crypto s
+        let s1 ←
+          core.slice.index.Slice.index
+            (core.slice.index.SliceIndexRangeFromUsizeSlice Clause0_Bytes)
+            elements { start := k }
+        let right ← merkle_authentication.roles.root CryptoInst crypto s1
+        ok (merkle_authentication.roles.Node.Internal left right)
+  CryptoInst.hash_node crypto node
+partial_fixpoint
+
+/-- [examples::merkle_authentication::roles::inclusion_path]: loop 0:
+    Source: 'examples/src/merkle_authentication/roles.rs', lines 112:4-122:5 -/
+@[rust_loop]
+def merkle_authentication.roles.inclusion_path_loop
+  {C : Type _} {Clause0_Bytes : Type _} (CryptoInst :
+  merkle_authentication.roles.Crypto C Clause0_Bytes) (crypto : C)
+  (path : alloc.vec.Vec Clause0_Bytes) (elements : Slice Clause0_Bytes)
+  (index : Std.Usize) :
+  RustM (alloc.vec.Vec Clause0_Bytes)
+  := do
+  let i := Slice.len elements
+  if i > 1#usize
+  then
+    let i1 := Slice.len elements
+    let k ← merkle_authentication.roles.split_width i1
+    if index < k
+    then
+      let s ←
+        core.slice.index.Slice.index
+          (core.slice.index.SliceIndexRangeFromUsizeSlice Clause0_Bytes)
+          elements { start := k }
+      let t ← merkle_authentication.roles.root CryptoInst crypto s
+      let path1 ← alloc.vec.Vec.push path t
+      let elements1 ←
+        core.slice.index.Slice.index
+          (core.slice.index.SliceIndexRangeToUsizeSlice Clause0_Bytes) elements
+          { «end» := k }
+      merkle_authentication.roles.inclusion_path_loop CryptoInst crypto path1
+        elements1 index
+    else
+      let s ←
+        core.slice.index.Slice.index
+          (core.slice.index.SliceIndexRangeToUsizeSlice Clause0_Bytes) elements
+          { «end» := k }
+      let t ← merkle_authentication.roles.root CryptoInst crypto s
+      let path1 ← alloc.vec.Vec.push path t
+      let elements1 ←
+        core.slice.index.Slice.index
+          (core.slice.index.SliceIndexRangeFromUsizeSlice Clause0_Bytes)
+          elements { start := k }
+      let index1 ← index - k
+      merkle_authentication.roles.inclusion_path_loop CryptoInst crypto path1
+        elements1 index1
+  else ok path
+partial_fixpoint
+
+/-- [examples::merkle_authentication::roles::inclusion_path]:
+    Source: 'examples/src/merkle_authentication/roles.rs', lines 108:0-124:1 -/
+@[reducible]
+def merkle_authentication.roles.inclusion_path
+  {C : Type _} {Clause0_Bytes : Type _} (CryptoInst :
+  merkle_authentication.roles.Crypto C Clause0_Bytes) (crypto : C)
+  (elements : Slice Clause0_Bytes) (index : Std.Usize) :
+  RustM (alloc.vec.Vec Clause0_Bytes)
+  := do
+  merkle_authentication.roles.inclusion_path_loop CryptoInst crypto
+    (alloc.vec.Vec.new Clause0_Bytes) elements index
+
+/-- [examples::merkle_authentication::roles::path_root]:
+    Source: 'examples/src/merkle_authentication/roles.rs', lines 127:0-148:1 -/
+def merkle_authentication.roles.path_root
+  {C : Type _} {Clause0_Bytes : Type _} (CryptoInst :
+  merkle_authentication.roles.Crypto C Clause0_Bytes) (crypto : C)
+  (path : Slice Clause0_Bytes) (leaf : Clause0_Bytes) (index : Std.Usize)
+  (length : Std.Usize) :
+  RustM Clause0_Bytes
+  := do
+  let i := Slice.len path
+  let node ←
+    if i = 0#usize
+    then
+      do
+      let t ← CryptoInst.corecloneCloneInst.clone leaf
+      ok (merkle_authentication.roles.Node.Leaf t)
+    else
+      do
+      let k ← merkle_authentication.roles.split_width length
+      let (t, t1) ←
+        if index < k
+        then
+          do
+          let s ←
+            core.slice.index.Slice.index
+              (core.slice.index.SliceIndexRangeFromUsizeSlice Clause0_Bytes)
+              path { start := 1#usize }
+          let inner ←
+            merkle_authentication.roles.path_root CryptoInst crypto s leaf
+              index k
+          let t2 ← Slice.index_usize path 0#usize
+          let t3 ← CryptoInst.corecloneCloneInst.clone t2
+          ok (inner, t3)
+        else
+          do
+          let rest ← if length > k
+                       then length - k
+                       else ok 0#usize
+          let s ←
+            core.slice.index.Slice.index
+              (core.slice.index.SliceIndexRangeFromUsizeSlice Clause0_Bytes)
+              path { start := 1#usize }
+          let i1 ← index - k
+          let inner ←
+            merkle_authentication.roles.path_root CryptoInst crypto s leaf i1
+              rest
+          let t2 ← Slice.index_usize path 0#usize
+          let t3 ← CryptoInst.corecloneCloneInst.clone t2
+          ok (t3, inner)
+      ok (merkle_authentication.roles.Node.Internal t t1)
+  CryptoInst.hash_node crypto node
+partial_fixpoint
+
+/-- [examples::merkle_authentication::roles::sign_root]:
+    Source: 'examples/src/merkle_authentication/roles.rs', lines 151:0-165:1
+    Visibility: public -/
+def merkle_authentication.roles.sign_root
+  {C : Type _} {Clause0_Clause0_Bytes : Type _} (CodecInst :
+  merkle_authentication.roles.Codec C Clause0_Clause0_Bytes) (crypto : C)
+  (elements : Slice Clause0_Clause0_Bytes) (key : Clause0_Clause0_Bytes)
+  (nonce : Clause0_Clause0_Bytes) :
+  RustM Clause0_Clause0_Bytes
+  := do
+  let root ←
+    merkle_authentication.roles.root CodecInst.CryptoInst crypto elements
+  let length := Slice.len elements
+  let t ← CodecInst.encode_tbs crypto root length
+  let signature ← CodecInst.CryptoInst.sign crypto key nonce t
+  CodecInst.encode_signed_root crypto { root, length, signature }
+
+/-- [examples::merkle_authentication::roles::open]:
+    Source: 'examples/src/merkle_authentication/roles.rs', lines 168:0-178:1
+    Visibility: public -/
+def merkle_authentication.roles.open
+  {C : Type _} {Clause0_Clause0_Bytes : Type _} (CodecInst :
+  merkle_authentication.roles.Codec C Clause0_Clause0_Bytes) (crypto : C)
+  (elements : Slice Clause0_Clause0_Bytes) (index : Std.Usize) :
+  RustM (Option Clause0_Clause0_Bytes)
+  := do
+  let i := Slice.len elements
+  if index >= i
+  then ok none
+  else
+    let t ← Slice.index_usize elements index
+    let t1 ← CodecInst.CryptoInst.corecloneCloneInst.clone t
+    let v ←
+      merkle_authentication.roles.inclusion_path CodecInst.CryptoInst crypto
+        elements index
+    let t2 ←
+      CodecInst.encode_opening crypto { element := t1, index, path := v }
+    ok (some t2)
+
+/-- [examples::merkle_authentication::roles::accept]:
+    Source: 'examples/src/merkle_authentication/roles.rs', lines 182:0-210:1
+    Visibility: public -/
+def merkle_authentication.roles.accept
+  {C : Type _} {Clause0_Clause0_Bytes : Type _} (CodecInst :
+  merkle_authentication.roles.Codec C Clause0_Clause0_Bytes) (crypto : C)
+  (key : Clause0_Clause0_Bytes) (signed_root : Clause0_Clause0_Bytes)
+  (opening : Clause0_Clause0_Bytes) :
+  RustM (Option Clause0_Clause0_Bytes)
+  := do
+  let o ← CodecInst.decode_signed_root crypto signed_root
+  match o with
+  | none => ok none
+  | some signed =>
+    let o1 ← CodecInst.decode_opening crypto opening
+    match o1 with
+    | none => ok none
+    | some opening1 =>
+      let tbs ← CodecInst.encode_tbs crypto signed.root signed.length
+      let b ← CodecInst.CryptoInst.verify crypto key tbs signed.signature
+      if b
+      then
+        let s := alloc.vec.Vec.deref opening1.path
+        let computed ←
+          merkle_authentication.roles.path_root CodecInst.CryptoInst crypto s
+            opening1.element opening1.index signed.length
+        let b1 ←
+          CodecInst.CryptoInst.corecmpPartialEqInst.eq computed signed.root
+        if b1
+        then
+          if opening1.index < signed.length
+          then ok (some opening1.element)
+          else ok none
+        else ok none
+      else ok none
+
+/-- [examples::merkle_authentication::roles::authenticate]: loop 0:
+    Source: 'examples/src/merkle_authentication/roles.rs', lines 222:4-238:1
+    Visibility: public -/
+@[rust_loop]
+def merkle_authentication.roles.authenticate_loop
+  {Participant : Type _} {E : Type _} {Clause0_Clause0_Clause0_Bytes : Type _}
+  (EnvInst : merkle_authentication.roles.Env E Participant
+  Clause0_Clause0_Clause0_Bytes) (env : E) (server : Participant)
+  (messages : Slice Std.Usize) (key : Std.Usize)
+  (elements : alloc.vec.Vec Clause0_Clause0_Clause0_Bytes) (i : Std.Usize) :
+  RustM ((Option Unit) × E)
+  := do
+  let i1 := Slice.len messages
+  if i < i1
+  then
+    let i2 ← Slice.index_usize messages i
+    let o ← EnvInst.receive env i2
+    match o with
+    | none => ok (none, env)
+    | some element =>
+      let env1 ← EnvInst.log_authenticated env server element
+      let elements1 ← alloc.vec.Vec.push elements element
+      let i3 ← i + 1#usize
+      merkle_authentication.roles.authenticate_loop EnvInst env1 server
+        messages key elements1 i3
+  else
+    let o ← EnvInst.private_key env server key
+    match o with
+    | none => ok (none, env)
+    | some signing_key =>
+      let (nonce, env1) ← EnvInst.random env 32#usize
+      let s := alloc.vec.Vec.deref elements
+      let signed_root ←
+        merkle_authentication.roles.sign_root EnvInst.CodecInst env1 s
+          signing_key nonce
+      let env2 ← EnvInst.send env1 signed_root
+      let env3 ← EnvInst.store env2 server elements
+      ok (some (), env3)
+partial_fixpoint
+
+/-- [examples::merkle_authentication::roles::authenticate]:
+    Source: 'examples/src/merkle_authentication/roles.rs', lines 214:0-238:1
+    Visibility: public -/
+@[reducible]
+def merkle_authentication.roles.authenticate
+  {Participant : Type _} {E : Type _} {Clause0_Clause0_Clause0_Bytes : Type _}
+  (EnvInst : merkle_authentication.roles.Env E Participant
+  Clause0_Clause0_Clause0_Bytes) (env : E) (server : Participant)
+  (messages : Slice Std.Usize) (key : Std.Usize) :
+  RustM ((Option Unit) × E)
+  := do
+  merkle_authentication.roles.authenticate_loop EnvInst env server messages key
+    (alloc.vec.Vec.new Clause0_Clause0_Clause0_Bytes) 0#usize
+
+/-- [examples::merkle_authentication::roles::prove_inclusion]:
+    Source: 'examples/src/merkle_authentication/roles.rs', lines 241:0-255:1
+    Visibility: public -/
+def merkle_authentication.roles.prove_inclusion
+  {Participant : Type _} {E : Type _} {Clause0_Clause0_Clause0_Bytes : Type _}
+  (EnvInst : merkle_authentication.roles.Env E Participant
+  Clause0_Clause0_Clause0_Bytes) (env : E) (server : Participant)
+  (state : Std.Usize) (index : Std.Usize) :
+  RustM ((Option Unit) × E)
+  := do
+  let o ← EnvInst.load env server state
+  match o with
+  | none => ok (none, env)
+  | some elements =>
+    let s := alloc.vec.Vec.deref elements
+    let o1 ← merkle_authentication.roles.open EnvInst.CodecInst env s index
+    match o1 with
+    | none => ok (none, env)
+    | some opening => let env1 ← EnvInst.send env opening
+                      ok (some (), env1)
+
+/-- [examples::merkle_authentication::roles::check_inclusion]:
+    Source: 'examples/src/merkle_authentication/roles.rs', lines 258:0-279:1
+    Visibility: public -/
+def merkle_authentication.roles.check_inclusion
+  {Participant : Type _} {E : Type _} {Clause0_Clause0_Clause0_Bytes : Type _}
+  (EnvInst : merkle_authentication.roles.Env E Participant
+  Clause0_Clause0_Clause0_Bytes) (env : E) (server : Participant)
+  (signed_root : Std.Usize) (opening : Std.Usize) (key : Std.Usize) :
+  RustM ((Option Unit) × E)
+  := do
+  let o ← EnvInst.public_key env server key
+  match o with
+  | none => ok (none, env)
+  | some verification_key =>
+    let o1 ← EnvInst.receive env signed_root
+    match o1 with
+    | none => ok (none, env)
+    | some signed_root1 =>
+      let o2 ← EnvInst.receive env opening
+      match o2 with
+      | none => ok (none, env)
+      | some opening1 =>
+        let o3 ←
+          merkle_authentication.roles.accept EnvInst.CodecInst env
+            verification_key signed_root1 opening1
+        match o3 with
+        | none => ok (none, env)
+        | some element =>
+          let env1 ← EnvInst.log_accept env server element
+          ok (some (), env1)
+
+/-- [examples::merkle_authentication::{impl core::clone::Clone for examples::merkle_authentication::Observation}::clone]:
+    Source: 'examples/src/merkle_authentication.rs', lines 31:9-31:14
+    Visibility: public -/
+def merkle_authentication.Observation.Insts.CoreCloneClone.clone
+  (self : merkle_authentication.Observation) :
+  RustM merkle_authentication.Observation
+  := do
+  ok self
+
+/-- Trait implementation: [examples::merkle_authentication::{impl core::clone::Clone for examples::merkle_authentication::Observation}]
+    Source: 'examples/src/merkle_authentication.rs', lines 31:9-31:14 -/
+@[reducible]
+def merkle_authentication.Observation.Insts.CoreCloneClone : core.clone.Clone
+  merkle_authentication.Observation := {
+  clone := merkle_authentication.Observation.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [examples::merkle_authentication::{impl core::marker::Copy for examples::merkle_authentication::Observation}]
+    Source: 'examples/src/merkle_authentication.rs', lines 31:16-31:20 -/
+@[reducible]
+def merkle_authentication.Observation.Insts.CoreMarkerCopy : core.marker.Copy
+  merkle_authentication.Observation := {
+  cloneInst := merkle_authentication.Observation.Insts.CoreCloneClone
+}
+
+/-- [examples::merkle_authentication::classify]:
+    Source: 'examples/src/merkle_authentication.rs', lines 59:0-94:1 -/
+def merkle_authentication.classify
+  {Participant : Type _} {Term : Type _} (corecmpPartialEqInst :
+  core.cmp.PartialEq Participant Participant) (corecmpPartialEqInst1 :
+  core.cmp.PartialEq Term Term)
+  (event : merkle_authentication.Event Participant Term) (server : Participant)
+  (element : Term) :
+  RustM merkle_authentication.Observation
+  := do
+  match event with
+  | merkle_authentication.Event.Other =>
+    ok merkle_authentication.Observation.Other
+  | merkle_authentication.Event.ServerAuthenticated s e =>
+    let b ← corecmpPartialEqInst.eq s server
+    if b
+    then
+      let b1 ← corecmpPartialEqInst1.eq e element
+      if b1
+      then ok merkle_authentication.Observation.Authenticated
+      else ok merkle_authentication.Observation.Other
+    else ok merkle_authentication.Observation.Other
+  | merkle_authentication.Event.ClientAccept s e =>
+    let b ← corecmpPartialEqInst.eq s server
+    if b
+    then
+      let b1 ← corecmpPartialEqInst1.eq e element
+      if b1
+      then ok merkle_authentication.Observation.Accepted
+      else ok merkle_authentication.Observation.Other
+    else ok merkle_authentication.Observation.Other
+  | merkle_authentication.Event.KeyCompromised owner =>
+    let b ← corecmpPartialEqInst.eq owner server
+    if b
+    then ok merkle_authentication.Observation.KeyCompromised
+    else ok merkle_authentication.Observation.Other
+
+/-- [examples::merkle_authentication::check_history]: loop 0:
+    Source: 'examples/src/merkle_authentication.rs', lines 117:4-125:1 -/
+@[rust_loop]
+def merkle_authentication.check_history_loop
+  {H : Type _} {Participant : Type _} {Clause0_Clause0_Clause0_Clause0_Bytes :
+  Type _} (HistoryInst : merkle_authentication.History H Participant
+  Clause0_Clause0_Clause0_Clause0_Bytes) (corecmpPartialEqInst :
+  core.cmp.PartialEq Participant Participant) (history : H)
+  (server : Participant) (element : Clause0_Clause0_Clause0_Clause0_Bytes)
+  (i : Std.Usize) :
+  RustM Bool
+  := do
+  if i > 0#usize
+  then
+    let i1 ← i - 1#usize
+    let e ← HistoryInst.event history i1
+    let o ←
+      merkle_authentication.classify corecmpPartialEqInst
+        HistoryInst.rolesEnvInst.CodecInst.CryptoInst.corecmpPartialEqInst e
+        server element
+    match o with
+    | merkle_authentication.Observation.Other =>
+      merkle_authentication.check_history_loop HistoryInst corecmpPartialEqInst
+        history server element i1
+    | merkle_authentication.Observation.Authenticated => ok true
+    | merkle_authentication.Observation.KeyCompromised => ok true
+    | merkle_authentication.Observation.Accepted =>
+      merkle_authentication.check_history_loop HistoryInst corecmpPartialEqInst
+        history server element i1
+  else ok false
+partial_fixpoint
+
+/-- [examples::merkle_authentication::check_history]:
+    Source: 'examples/src/merkle_authentication.rs', lines 104:0-125:1 -/
+def merkle_authentication.check_history
+  {H : Type _} {Participant : Type _} {Clause0_Clause0_Clause0_Clause0_Bytes :
+  Type _} (HistoryInst : merkle_authentication.History H Participant
+  Clause0_Clause0_Clause0_Clause0_Bytes) (corecmpPartialEqInst :
+  core.cmp.PartialEq Participant Participant) (history : H)
+  (server : Participant) (element : Clause0_Clause0_Clause0_Clause0_Bytes)
+  (time : Std.Usize) :
+  RustM Bool
+  := do
+  let e ← HistoryInst.event history time
+  let o ←
+    merkle_authentication.classify corecmpPartialEqInst
+      HistoryInst.rolesEnvInst.CodecInst.CryptoInst.corecmpPartialEqInst e
+      server element
+  let b ←
+    match o with
+    | merkle_authentication.Observation.Other => ok false
+    | merkle_authentication.Observation.Authenticated => ok false
+    | merkle_authentication.Observation.KeyCompromised => ok false
+    | merkle_authentication.Observation.Accepted => ok true
+  if b
+  then
+    merkle_authentication.check_history_loop HistoryInst corecmpPartialEqInst
+      history server element time
+  else ok true
+
+/-- [examples::merkle_authentication::max_entries]: loop 0:
+    Source: 'examples/src/merkle_authentication.rs', lines 178:4-197:1 -/
+@[rust_loop]
+def merkle_authentication.max_entries_loop
+  {Participant : Type _}
+  (actions : Slice (merkle_authentication.Action Participant))
+  (total : Std.Usize) (i : Std.Usize) :
+  RustM (Option Std.Usize)
+  := do
+  let i1 := Slice.len actions
+  if i < i1
+  then
+    let a ← Slice.index_usize actions i
+    match a with
+    | merkle_authentication.Action.Send _ =>
+      let o ← lift (Usize.checked_add total 1#usize)
+      match o with
+      | none => ok none
+      | some next =>
+        let i2 ← i + 1#usize
+        merkle_authentication.max_entries_loop actions next i2
+    | merkle_authentication.Action.Random _ =>
+      let o ← lift (Usize.checked_add total 2#usize)
+      match o with
+      | none => ok none
+      | some next =>
+        let i2 ← i + 1#usize
+        merkle_authentication.max_entries_loop actions next i2
+    | merkle_authentication.Action.GenerateKey _ =>
+      let o ← lift (Usize.checked_add total 4#usize)
+      match o with
+      | none => ok none
+      | some next =>
+        let i2 ← i + 1#usize
+        merkle_authentication.max_entries_loop actions next i2
+    | merkle_authentication.Action.CompromiseKey _ =>
+      let o ← lift (Usize.checked_add total 2#usize)
+      match o with
+      | none => ok none
+      | some next =>
+        let i2 ← i + 1#usize
+        merkle_authentication.max_entries_loop actions next i2
+    | merkle_authentication.Action.CompromiseState _ =>
+      let o ← lift (Usize.checked_add total 2#usize)
+      match o with
+      | none => ok none
+      | some next =>
+        let i2 ← i + 1#usize
+        merkle_authentication.max_entries_loop actions next i2
+    | merkle_authentication.Action.Authenticate _ messages _ =>
+      let i2 := alloc.vec.Vec.len messages
+      let o ← lift (Usize.checked_add i2 3#usize)
+      match o with
+      | none => ok none
+      | some entries =>
+        let o1 ← lift (Usize.checked_add total entries)
+        match o1 with
+        | none => ok none
+        | some next =>
+          let i3 ← i + 1#usize
+          merkle_authentication.max_entries_loop actions next i3
+    | merkle_authentication.Action.ProveInclusion _ _ _ =>
+      let o ← lift (Usize.checked_add total 1#usize)
+      match o with
+      | none => ok none
+      | some next =>
+        let i2 ← i + 1#usize
+        merkle_authentication.max_entries_loop actions next i2
+    | merkle_authentication.Action.CheckInclusion _ _ _ _ =>
+      let o ← lift (Usize.checked_add total 1#usize)
+      match o with
+      | none => ok none
+      | some next =>
+        let i2 ← i + 1#usize
+        merkle_authentication.max_entries_loop actions next i2
+  else ok (some total)
+partial_fixpoint
+
+/-- [examples::merkle_authentication::max_entries]:
+    Source: 'examples/src/merkle_authentication.rs', lines 175:0-197:1 -/
+@[reducible]
+def merkle_authentication.max_entries
+  {Participant : Type _}
+  (actions : Slice (merkle_authentication.Action Participant)) :
+  RustM (Option Std.Usize)
+  := do
+  merkle_authentication.max_entries_loop actions 0#usize 0#usize
+
+/-- [examples::merkle_authentication::trace_fits]:
+    Source: 'examples/src/merkle_authentication.rs', lines 202:0-204:1 -/
+def merkle_authentication.trace_fits
+  {Participant : Type _}
+  (actions : Slice (merkle_authentication.Action Participant)) :
+  RustM Bool
+  := do
+  let o ← merkle_authentication.max_entries actions
+  ok (core.option.Option.is_some o)
+
+/-- [examples::merkle_authentication::execute]: loop 0:
+    Source: 'examples/src/merkle_authentication.rs', lines 210:4-241:5 -/
+@[rust_loop]
+def merkle_authentication.execute_loop
+  {World : Type _} {Participant : Type _}
+  {Clause0_Clause0_Clause0_Clause0_Clause0_Bytes : Type _} (ExecutionInst :
+  merkle_authentication.Execution World Participant
+  Clause0_Clause0_Clause0_Clause0_Clause0_Bytes)
+  (actions : Slice (merkle_authentication.Action Participant)) (trace : World)
+  (i : Std.Usize) :
+  RustM World
+  := do
+  let i1 := Slice.len actions
+  if i < i1
+  then
+    let a ← Slice.index_usize actions i
+    let trace1 ←
+      match a with
+      | merkle_authentication.Action.Send r =>
+        ExecutionInst.send_recipe trace r
+      | merkle_authentication.Action.Random n =>
+        ExecutionInst.publish_random trace n
+      | merkle_authentication.Action.GenerateKey s =>
+        ExecutionInst.generate_key trace s
+      | merkle_authentication.Action.CompromiseKey h =>
+        ExecutionInst.compromise_key trace h
+      | merkle_authentication.Action.CompromiseState h =>
+        ExecutionInst.compromise_state trace h
+      | merkle_authentication.Action.Authenticate server messages key =>
+        do
+        let s := alloc.vec.Vec.deref messages
+        let (_, trace2) ←
+          merkle_authentication.roles.authenticate
+            ExecutionInst.HistoryInst.rolesEnvInst trace server s key
+        ok trace2
+      | merkle_authentication.Action.ProveInclusion server state index =>
+        do
+        let (_, trace2) ←
+          merkle_authentication.roles.prove_inclusion
+            ExecutionInst.HistoryInst.rolesEnvInst trace server state index
+        ok trace2
+      | merkle_authentication.Action.CheckInclusion server signed_root opening
+        key =>
+        do
+        let (_, trace2) ←
+          merkle_authentication.roles.check_inclusion
+            ExecutionInst.HistoryInst.rolesEnvInst trace server signed_root
+            opening key
+        ok trace2
+    let i2 ← i + 1#usize
+    merkle_authentication.execute_loop ExecutionInst actions trace1 i2
+  else ok trace
+partial_fixpoint
+
+/-- [examples::merkle_authentication::execute]:
+    Source: 'examples/src/merkle_authentication.rs', lines 207:0-243:1 -/
+def merkle_authentication.execute
+  {World : Type _} {Participant : Type _}
+  {Clause0_Clause0_Clause0_Clause0_Clause0_Bytes : Type _} (ExecutionInst :
+  merkle_authentication.Execution World Participant
+  Clause0_Clause0_Clause0_Clause0_Clause0_Bytes)
+  (actions : Slice (merkle_authentication.Action Participant)) :
+  RustM World
+  := do
+  let trace ← ExecutionInst.empty
+  merkle_authentication.execute_loop ExecutionInst actions trace 0#usize
+
+/-- [examples::merkle_authentication::client_authentication]:
+    Source: 'examples/src/merkle_authentication.rs', lines 258:0-266:1 -/
+def merkle_authentication.client_authentication
+  {World : Type _} {Participant : Type _}
+  {Clause0_Clause0_Clause0_Clause0_Clause0_Bytes : Type _} (ExecutionInst :
+  merkle_authentication.Execution World Participant
+  Clause0_Clause0_Clause0_Clause0_Clause0_Bytes) (corecmpPartialEqInst :
+  core.cmp.PartialEq Participant Participant)
+  (actions : Slice (merkle_authentication.Action Participant))
+  (server : Participant)
+  (element : Clause0_Clause0_Clause0_Clause0_Clause0_Bytes) (time : Std.Usize)
+  :
+  RustM Bool
+  := do
+  let trace ← merkle_authentication.execute ExecutionInst actions
+  merkle_authentication.check_history ExecutionInst.HistoryInst
+    corecmpPartialEqInst trace server element time
 
 /-- [examples::nsl::ADVERSARY]
     Source: 'examples/src/nsl.rs', lines 59:0-59:31

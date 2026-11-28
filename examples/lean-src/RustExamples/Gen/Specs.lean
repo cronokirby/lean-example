@@ -2,9 +2,9 @@
 -- [examples]: specs (statements of correctness)
 module
 public import Aeneas
-public import Examples.Gen.Types
-public import Examples.Gen.Funs
-public import Examples.Hax
+public import RustExamples.Gen.Types
+public import RustExamples.Gen.Funs
+public import RustExamples.Hax
 @[expose] public section
 open Aeneas Aeneas.Std RustM ControlFlow Error
 set_option linter.dupNamespace false
@@ -88,5 +88,63 @@ def
   merkle.binding HashInst root index n1 d1 p1 n2 d2 p2
   ⦃ res =>
   (merkle.binding.post HashInst root index n1 d1 p1 n2 d2 p2 res).holds ⦄
+
+
+/-- [examples::merkle_authentication::client_authentication::pre]:
+    Source: 'examples/src/merkle_authentication.rs', lines 256:16-256:54 -/
+@[reducible]
+def merkle_authentication.client_authentication.pre
+  {World : Type _} {Participant : Type _}
+  {Clause0_Clause0_Clause0_Clause0_Clause0_Bytes : Type _} (ExecutionInst :
+  merkle_authentication.Execution World Participant
+  Clause0_Clause0_Clause0_Clause0_Clause0_Bytes) (corecmpPartialEqInst :
+  core.cmp.PartialEq Participant Participant)
+  (actions : Slice (merkle_authentication.Action Participant))
+  (server : Participant)
+  (element : Clause0_Clause0_Clause0_Clause0_Clause0_Bytes) (time : Std.Usize)
+  :
+  RustM Bool
+  := do
+  merkle_authentication.trace_fits actions
+
+/-- [examples::merkle_authentication::client_authentication::post]:
+    Source: 'examples/src/merkle_authentication.rs', lines 257:0-257:51 -/
+@[reducible]
+def merkle_authentication.client_authentication.post
+  {World : Type _} {Participant : Type _}
+  {Clause0_Clause0_Clause0_Clause0_Clause0_Bytes : Type _} (ExecutionInst :
+  merkle_authentication.Execution World Participant
+  Clause0_Clause0_Clause0_Clause0_Clause0_Bytes) (corecmpPartialEqInst :
+  core.cmp.PartialEq Participant Participant)
+  (actions : Slice (merkle_authentication.Action Participant))
+  (server : Participant)
+  (element : Clause0_Clause0_Clause0_Clause0_Clause0_Bytes) (time : Std.Usize)
+  (result : Bool) :
+  RustM Bool
+  := do
+  ok result
+
+def
+  merkle_authentication.client_authentication.spec {World : Type _}
+                                                  {Participant : Type _}
+                                                  {Clause0_Clause0_Clause0_Clause0_Clause0_Bytes
+                                                  : Type _} (ExecutionInst :
+                                                  merkle_authentication.Execution
+                                                  World Participant
+                                                  Clause0_Clause0_Clause0_Clause0_Clause0_Bytes)
+                                                  (corecmpPartialEqInst :
+                                                  core.cmp.PartialEq
+                                                  Participant Participant)
+  (actions : Slice (merkle_authentication.Action Participant))
+  (server : Participant)
+  (element : Clause0_Clause0_Clause0_Clause0_Clause0_Bytes) (time : Std.Usize)
+  : Prop :=
+  (merkle_authentication.client_authentication.pre ExecutionInst
+  corecmpPartialEqInst actions server element time).holds →
+  merkle_authentication.client_authentication ExecutionInst
+  corecmpPartialEqInst actions server element time
+  ⦃ res =>
+  (merkle_authentication.client_authentication.post ExecutionInst
+  corecmpPartialEqInst actions server element time res).holds ⦄
 
 end examples
